@@ -121,7 +121,17 @@ export default function App() {
       <section id="about" className="section about-section"><div className="page-wrap">
         <Heading n="05" label="KNOW ABOUT ME">A risk mindset.<br/><span className="muted">A builder's curiosity.</span></Heading>
         <div className="about-grid"><div className="about-copy"><p className="about-lead">I’m a financial crime professional with a technologist’s curiosity and a business-oriented approach to solving problems.</p><p>My day-to-day experience has taught me how important context, evidence, clear documentation and consistent decision-making are in risk operations. Alongside investigations, I use data analysis and visualisation to make patterns easier to understand, explore how AI and retrieval systems can make compliance work more explainable, and look for process improvements that create practical value.</p><p>I hold a B.Tech in Computer Science and bring that technical foundation into the way I approach investigations, process improvement and product ideas.</p><a className="text-link" href="https://github.com/iabhi09" target="_blank" rel="noreferrer">Explore my GitHub <ArrowUpRight size={15}/></a></div>
-          <div className="skills-panel"><div className="skills-head"><span>CAPABILITIES & TOOLKIT</span><span>40 SKILLS</span></div><div className="skill-cloud">{skills.map((s,i)=><span className={i<11?'skill-primary':i>=20?'skill-behavioural':''} key={s}>{s}</span>)}</div><div className="education"><span>EDUCATION</span><strong>B.Tech — Computer Science</strong><small>2024 · CGPA 8.35 / 10</small></div></div></div>
+          <div className="education about-education"><span>EDUCATION</span><strong>B.Tech — Computer Science</strong><small>2024 · CGPA 8.35 / 10</small></div></div>
+      </div>
+        <div className="skills-marquee" aria-label="Capabilities and toolkit: continuously scrolling skills">
+          <div className="skills-marquee-heading"><span>CAPABILITIES & TOOLKIT</span><span>40+ SKILLS</span></div>
+          <div className="skills-marquee-window">
+            <div className="skills-marquee-track">
+              {[...skills,...skills].map((s,i)=><span className={i%skills.length<11?'marquee-skill marquee-skill-primary':i%skills.length>=20?'marquee-skill marquee-skill-behavioural':'marquee-skill'} key={i}>{s}</span>)}
+            </div>
+          </div>
+          <p className="skills-marquee-note">A continuous snapshot of the capabilities I bring to investigations, analysis, innovation and collaboration.</p>
+        </div>
       </div></section>
       <section id="contact" className="section contact-section page-wrap">
         <Heading n="06" label="GET IN TOUCH">Let's make risk<br/><span className="muted">work smarter.</span></Heading>
