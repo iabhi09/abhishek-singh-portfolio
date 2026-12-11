@@ -49,3 +49,11 @@
 @media(max-width:850px){.hero-visual{min-height:450px}.globe-wrap{height:440px}.globe-rotator{transform:scale(.88);animation:globe-spin 34s linear infinite}.globe-orbit{transform:scale(.9) rotate(-24deg)}.orbit-b{transform:scale(.9) rotate(58deg)}}
 @media(max-width:650px){.hero-visual{width:100%;max-width:390px;min-height:390px;justify-self:center}.globe-wrap{height:390px;overflow:hidden}.globe-rotator{transform:scale(.72);animation:globe-spin 38s linear infinite}.globe-halo{width:290px;height:290px}.globe-orbit{width:340px;height:140px}.orbit-b{width:330px;height:170px}.globe-float{font-size:7px;padding:6px 7px}.float-one{top:39px;right:0}.float-two{bottom:48px;left:0}.globe-caption{font-size:8px;bottom:4px}}
 @media(prefers-reduced-motion:reduce){.globe-rotator{animation:none}}
+
+/* 360-degree skill field: distribute technical and behavioural skills around the full sphere */
+.globe-rotator{animation:globe-spin 28s linear infinite}
+.globe-skill{font-size:7px;padding:4px 6px;letter-spacing:0;transition:opacity .25s}
+.globe-skill-bright{border-color:rgba(196,239,121,.68)}
+.skill-cloud .skill-behavioural{border-color:#4a5155;color:#c4cbd0;background:#ffffff05}
+@media(max-width:850px){.globe-rotator{animation:globe-spin 28s linear infinite}}
+@media(max-width:650px){.globe-rotator{animation:globe-spin 31s linear infinite}.globe-skill{font-size:6px;padding:3px 5px}}
