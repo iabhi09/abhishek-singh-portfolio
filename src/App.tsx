@@ -122,7 +122,6 @@ export default function App() {
         <Heading n="05" label="KNOW ABOUT ME">A risk mindset.<br/><span className="muted">A builder's curiosity.</span></Heading>
         <div className="about-grid"><div className="about-copy"><p className="about-lead">I’m a financial crime professional with a technologist’s curiosity and a business-oriented approach to solving problems.</p><p>My day-to-day experience has taught me how important context, evidence, clear documentation and consistent decision-making are in risk operations. Alongside investigations, I use data analysis and visualisation to make patterns easier to understand, explore how AI and retrieval systems can make compliance work more explainable, and look for process improvements that create practical value.</p><p>I hold a B.Tech in Computer Science and bring that technical foundation into the way I approach investigations, process improvement and product ideas.</p><a className="text-link" href="https://github.com/iabhi09" target="_blank" rel="noreferrer">Explore my GitHub <ArrowUpRight size={15}/></a></div>
           <div className="education about-education"><span>EDUCATION</span><strong>B.Tech — Computer Science</strong><small>2024 · CGPA 8.35 / 10</small></div></div>
-      </div>
         <div className="skills-marquee" aria-label="Capabilities and toolkit: continuously scrolling skills">
           <div className="skills-marquee-heading"><span>CAPABILITIES & TOOLKIT</span><span>40+ SKILLS</span></div>
           <div className="skills-marquee-window">
