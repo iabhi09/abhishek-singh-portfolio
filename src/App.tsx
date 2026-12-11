@@ -126,7 +126,10 @@ export default function App() {
           <div className="skills-marquee-heading"><span>CAPABILITIES & TOOLKIT</span><span>40+ SKILLS</span></div>
           <div className="skills-marquee-window">
             <div className="skills-marquee-track">
-              {[...skills,...skills].map((s,i)=><span className={i%skills.length<11?'marquee-skill marquee-skill-primary':i%skills.length>=20?'marquee-skill marquee-skill-behavioural':'marquee-skill'} key={i}>{s}</span>)}
+              {[...skills.filter((_,i)=>i%2===0),...skills.filter((_,i)=>i%2===0)].map((s,i)=><span className={i%(Math.ceil(skills.length/2))<6?'marquee-skill marquee-skill-primary':i%(Math.ceil(skills.length/2))>=10?'marquee-skill marquee-skill-behavioural':'marquee-skill'} key={i}>{s}</span>)}
+            </div>
+            <div className="skills-marquee-track skills-marquee-track-reverse">
+              {[...skills.filter((_,i)=>i%2===1),...skills.filter((_,i)=>i%2===1)].map((s,i)=><span className={i%(Math.floor(skills.length/2))<5?'marquee-skill marquee-skill-primary':i%(Math.floor(skills.length/2))>=10?'marquee-skill marquee-skill-behavioural':'marquee-skill'} key={i}>{s}</span>)}
             </div>
           </div>
           <p className="skills-marquee-note">A continuous snapshot of the capabilities I bring to investigations, analysis, innovation and collaboration.</p>
