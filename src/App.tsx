@@ -33,7 +33,10 @@ function SkillGlobe() {
     const y = Math.sin(theta) * Math.sin(phi)
     const z = Math.cos(phi)
     const depth = (z + 1) / 2
-    return { skill, x, y, z, opacity: .58 + depth * .42, scale: .68 + depth * .25 }
+    // Turn each label outward from the sphere so its reverse face disappears behind the globe.
+    const faceY = Math.atan2(x, z) * 180 / Math.PI
+    const faceX = -Math.asin(Math.max(-1, Math.min(1, y))) * 180 / Math.PI
+    return { skill, x, y, z, faceX, faceY, opacity: .72 + depth * .28, scale: .72 + depth * .22 }
   })
   return <div className="globe-wrap" aria-label="Rotating 360-degree globe displaying Abhishek's technical, financial crime and behavioural skills">
     <div className="globe-halo" />
@@ -45,7 +48,7 @@ function SkillGlobe() {
         <span className="globe-core" />
       </div>
       {nodes.map((node, i) => <span key={node.skill} className={`globe-skill ${i % 4 === 0 ? 'globe-skill-bright' : ''}`} style={{
-        transform: `translate3d(${node.x * 190}px, ${node.y * 190}px, ${node.z * 190}px) translate(-50%, -50%) scale(${node.scale})`,
+        transform: `translate3d(${node.x * 190}px, ${node.y * 190}px, ${node.z * 190}px) rotateY(${node.faceY}deg) rotateX(${node.faceX}deg) translate(-50%, -50%) scale(${node.scale})`,
         opacity: node.opacity
       }}>{node.skill}</span>)}
     </div>
