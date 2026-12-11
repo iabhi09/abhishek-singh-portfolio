@@ -65,8 +65,9 @@ export default function App() {
   return <>
     <motion.div className="scroll-progress" style={{scaleX}} />
     <header className="topbar">
-      <a className="brand" href="#top" onClick={()=>setOpen(false)}><span className="brand-mark">AS</span><span>ABHISHEK SINGH<small>FINCRIME · RISK · AI</small></span></a>
-      <nav className={open?'nav nav-open':'nav'}>{nav.map(([label,href])=><a key={href} href={href} onClick={()=>setOpen(false)}>{label}</a>)}<a className="resume-link" href="https://github.com/iabhi09/abhishek-singh-portfolio" target="_blank" rel="noreferrer">Source <ArrowUpRight size={13}/></a></nav>
+      <a className="brand" href="#top" onClick={()=>setOpen(false)}><span className="brand-mark">AS</span><span>Abhishek Singh<small>FINCRIME · RISK · AI</small></span></a>
+      <nav className={open?'nav nav-open':'nav'}>{nav.map(([label,href])=><a key={href} href={href} onClick={()=>setOpen(false)}>{label}</a>)}</nav>
+      <div className="header-actions"><a className="resume-link" href="#contact">Let’s connect <ArrowUpRight size={14}/></a></div>
       <button className="menu-toggle" onClick={()=>setOpen(!open)} aria-label="Toggle navigation">{open?<X/>:<Menu/>}</button>
     </header>
     <main id="top">
@@ -74,10 +75,10 @@ export default function App() {
         <div className="hero-copy">
           <motion.div initial="hidden" animate="show" variants={{hidden:{},show:{transition:{staggerChildren:.1}}}}>
             <motion.div variants={fade} className="availability"><span className="pulse"/> OPEN TO FINCRIME · RISK · AI OPPORTUNITIES</motion.div>
-            <motion.p variants={fade} className="hero-kicker">AML / KYC PROFESSIONAL & AI BUILDER</motion.p>
-            <motion.h1 variants={fade}>Abhishek<br/><span>Singh.</span></motion.h1>
-            <motion.p variants={fade} className="hero-statement">I work where <em>financial crime</em>, risk intelligence and applied AI meet.</motion.p>
-            <motion.p variants={fade} className="hero-desc">From enhanced due diligence and fraud investigations to building practical AI tools for compliance — I turn complex risk signals into structured, evidence-led work.</motion.p>
+            <motion.p variants={fade} className="hero-kicker">AML / KYC PROFESSIONAL · FINANCIAL CRIME · APPLIED AI</motion.p>
+            <motion.h1 variants={fade}>Abhishek Singh<span className="hero-period">.</span></motion.h1>
+            <motion.p variants={fade} className="hero-role">Financial Crime & Risk Professional <span>·</span> AI Builder</motion.p>
+            <motion.p variants={fade} className="hero-desc hero-desc-large">I work at the intersection of <em>financial crime, risk intelligence and applied AI</em> — bringing evidence-led thinking to complex investigations and building practical tools for compliance.</motion.p>
             <motion.div variants={fade} className="hero-actions"><a className="button button-light" href="#work">Explore my work <ArrowDownRight size={16}/></a><a className="text-link" href="#contact">Get in touch <ArrowUpRight size={15}/></a></motion.div>
           </motion.div>
           <div className="hero-meta"><span>BASED IN INDIA</span><span>01 / 05</span><span>SCROLL TO EXPLORE ↓</span></div>
