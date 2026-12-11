@@ -96,3 +96,19 @@
  .hero-desc-large{font-size:13px}
  .hero-visual{max-width:390px}
 }
+
+
+/* Five-part positioning: AML + Data + AI + Business + Me */
+.pillars-intro{max-width:620px;margin:-25px 0 34px;color:#969da0;font-size:13px;line-height:1.9}
+.pillars-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}
+.pillar-card{grid-column:span 2;min-height:260px;padding:23px;background:var(--panel);border:1px solid #292f32;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.pillar-card:nth-child(4){grid-column:2 / span 2}
+.pillar-card:hover{border-color:#66764e;transform:translateY(-3px)}
+.pillar-top{display:flex;justify-content:space-between;gap:12px;color:#a9bd83;font:8px var(--mono);letter-spacing:.1em}
+.pillar-top span:first-child{color:#6e7779}
+.pillar-card h3{font-size:20px;line-height:1.2;letter-spacing:-.045em;margin:28px 0 10px}
+.pillar-card p{font-size:11px;line-height:1.85;color:#969da0;margin:0 0 18px}
+.pillar-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.pillar-tags span{font:8px var(--mono);color:#cbd6b9;border:1px solid #414b39;padding:6px 7px;background:#c4ef7908}
+@media(max-width:850px){.pillars-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pillar-card,.pillar-card:nth-child(4){grid-column:auto}.pillar-card:last-child{grid-column:1/-1}}
+@media(max-width:650px){.pillars-grid{grid-template-columns:1fr}.pillar-card,.pillar-card:nth-child(4),.pillar-card:last-child{grid-column:auto}.pillar-card{min-height:220px}.pillars-intro{margin-top:-10px}}
