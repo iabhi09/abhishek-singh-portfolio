@@ -40,12 +40,12 @@ function SkillGlobe() {
   })
   return <div className="globe-wrap" aria-label="Rotating 360-degree globe displaying Abhishek's technical, financial crime and behavioural skills">
     <div className="globe-halo" />
-    <div className="globe-orbit orbit-a"><span className="orbit-satellite" /></div><div className="globe-orbit orbit-b"><span className="orbit-satellite satellite-b" /></div>
+    <div className="globe-orbit orbit-a" /><div className="globe-orbit orbit-b" />
     <div className="globe-rotator">
       <div className="globe-sphere">
         <span className="globe-equator" /><span className="globe-longitude longitude-a" /><span className="globe-longitude longitude-b" />
         <span className="globe-latitude latitude-a" /><span className="globe-latitude latitude-b" />
-        <span className="globe-core" /><span className="globe-scan" /><span className="globe-atmosphere" />
+        <span className="globe-core" />
       </div>
       {nodes.map((node, i) => <span key={node.skill} className={`globe-skill ${i % 4 === 0 ? 'globe-skill-bright' : ''}`} style={{
         transform: `translate3d(${node.x * 190}px, ${node.y * 190}px, ${node.z * 190}px) rotateY(${node.faceY}deg) rotateX(${node.faceX}deg) translate(-50%, -50%) scale(${node.scale})`,
