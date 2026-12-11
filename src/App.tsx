@@ -3,7 +3,10 @@ import { motion, useScroll, useSpring } from 'framer-motion'
 import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, ShieldCheck, ScanSearch, BrainCircuit, Workflow, FileSearch } from 'lucide-react'
 
 const fade = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: .6, ease: [0.22, 1, 0.36, 1] as const } } }
-const skills = ['Enhanced Due Diligence','Customer Due Diligence','Fraud Investigations','PEP & Sanctions Screening','Adverse Media','Transaction Monitoring','Risk Assessment','Source of Funds / Wealth','Case Narratives','Quality Control','AML Typologies','Regulatory Research','Prompt Engineering','RAG','Python','Streamlit','Policy Intelligence','Process Automation','SQL','Power BI']
+const skills = [
+  'Enhanced Due Diligence','Customer Due Diligence','Fraud Investigations','PEP & Sanctions Screening','Adverse Media','Transaction Monitoring','Risk Assessment','Source of Funds / Wealth','Case Narratives','Quality Control','AML Typologies','Regulatory Research','Prompt Engineering','RAG','Python','Streamlit','Policy Intelligence','Process Automation','SQL','Power BI',
+  'Analytical Thinking','Attention to Detail','Problem Solving','Clear Communication','Peer Mentoring','Team Collaboration','Ownership & Accountability','Adaptability','Time Management','Decision Making','Learning Agility','Stakeholder Support','Critical Thinking','Prioritisation','Initiative','Resilience','Curiosity','Process Improvement','Documentation','Integrity & Discretion'
+]
 const projects = [
   { n:'01', title:'FinCrime IQ', tag:'POLICY & INVESTIGATION INTELLIGENCE', desc:'An independent, public-source AML/KYC analyst-support prototype exploring policy retrieval, explainable investigation checks and safe synthetic scenarios. Not an official bank product.', stack:['Python','Streamlit','Policy retrieval','Unit testing'], stat:'468', label:'curated passages at a project milestone', href:'https://github.com/iabhi09/fincrime-iq-hdfc-prototype', icon:BrainCircuit },
   { n:'02', title:'AML Quality Intelligence', tag:'QUALITY ANALYTICS & AUTOMATION', desc:'A concept for turning quality reviews into actionable intelligence: recurring error themes, analyst-level insights, process trends and operational reporting.', stack:['AML Quality','Analytics','Workflow design'], stat:'95%+', label:'personal quality benchmark', href:'', icon:ScanSearch },
@@ -30,9 +33,9 @@ function SkillGlobe() {
     const y = Math.sin(theta) * Math.sin(phi)
     const z = Math.cos(phi)
     const depth = (z + 1) / 2
-    return { skill, x, y, z, opacity: .28 + depth * .72, scale: .78 + depth * .22 }
+    return { skill, x, y, z, opacity: .58 + depth * .42, scale: .68 + depth * .25 }
   })
-  return <div className="globe-wrap" aria-label="Rotating globe displaying Abhishek's AML, risk and technology skills">
+  return <div className="globe-wrap" aria-label="Rotating 360-degree globe displaying Abhishek's technical, financial crime and behavioural skills">
     <div className="globe-halo" />
     <div className="globe-orbit orbit-a" /><div className="globe-orbit orbit-b" />
     <div className="globe-rotator">
@@ -102,7 +105,7 @@ export default function App() {
       <section id="about" className="section about-section"><div className="page-wrap">
         <Heading n="04" label="KNOW ABOUT ME">A risk mindset.<br/><span className="muted">A builder's curiosity.</span></Heading>
         <div className="about-grid"><div className="about-copy"><p className="about-lead">I’m an AML and financial crime professional who enjoys going beyond the checklist.</p><p>My day-to-day experience has taught me how important context, evidence, clear documentation and consistent decision-making are in risk operations. Outside the workflow, I explore how AI, retrieval systems and automation can make compliance work more explainable and efficient.</p><p>I hold a B.Tech in Computer Science and bring that technical foundation into the way I approach investigations, process improvement and product ideas.</p><a className="text-link" href="https://github.com/iabhi09" target="_blank" rel="noreferrer">Explore my GitHub <ArrowUpRight size={15}/></a></div>
-          <div className="skills-panel"><div className="skills-head"><span>CAPABILITIES & TOOLKIT</span><span>20 SKILLS</span></div><div className="skill-cloud">{skills.map((s,i)=><span className={i<11?'skill-primary':''} key={s}>{s}</span>)}</div><div className="education"><span>EDUCATION</span><strong>B.Tech — Computer Science</strong><small>2024 · CGPA 8.35 / 10</small></div></div></div>
+          <div className="skills-panel"><div className="skills-head"><span>CAPABILITIES & TOOLKIT</span><span>40 SKILLS</span></div><div className="skill-cloud">{skills.map((s,i)=><span className={i<11?'skill-primary':i>=20?'skill-behavioural':''} key={s}>{s}</span>)}</div><div className="education"><span>EDUCATION</span><strong>B.Tech — Computer Science</strong><small>2024 · CGPA 8.35 / 10</small></div></div></div>
       </div></section>
       <section id="contact" className="section contact-section page-wrap">
         <Heading n="05" label="GET IN TOUCH">Let's make risk<br/><span className="muted">work smarter.</span></Heading>
