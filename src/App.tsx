@@ -68,7 +68,7 @@ export default function App() {
   const [open,setOpen] = useState(false)
   const {scrollYProgress} = useScroll()
   const scaleX = useSpring(scrollYProgress,{stiffness:100,damping:30,restDelta:.001})
-  const nav = [['Why me','#why'],['Work','#work'],['Experience','#experience'],['About','#about'],['Contact','#contact']]
+  const nav = [['Perspective','#pillars'],['Why me','#why'],['Work','#work'],['Experience','#experience'],['About','#about'],['Contact','#contact']]
   return <>
     <motion.div className="scroll-progress" style={{scaleX}} />
     <header className="topbar">
