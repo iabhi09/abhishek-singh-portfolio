@@ -21,6 +21,36 @@ function Reveal({ children, className = '' }: { children: React.ReactNode; class
 function Heading({ n, label, children }: { n:string; label:string; children:React.ReactNode }) {
   return <div className="section-head"><div className="section-index"><span>{n}</span><i />{label}</div><h2>{children}</h2></div>
 }
+
+function SkillGlobe() {
+  const nodes = skills.map((skill, i) => {
+    const phi = Math.acos(1 - 2 * (i + 0.5) / skills.length)
+    const theta = Math.PI * (1 + Math.sqrt(5)) * i
+    const x = Math.cos(theta) * Math.sin(phi)
+    const y = Math.sin(theta) * Math.sin(phi)
+    const z = Math.cos(phi)
+    const depth = (z + 1) / 2
+    return { skill, x, y, z, opacity: .28 + depth * .72, scale: .78 + depth * .22 }
+  })
+  return <div className="globe-wrap" aria-label="Rotating globe displaying Abhishek's AML, risk and technology skills">
+    <div className="globe-halo" />
+    <div className="globe-orbit orbit-a" /><div className="globe-orbit orbit-b" />
+    <div className="globe-rotator">
+      <div className="globe-sphere">
+        <span className="globe-equator" /><span className="globe-longitude longitude-a" /><span className="globe-longitude longitude-b" />
+        <span className="globe-latitude latitude-a" /><span className="globe-latitude latitude-b" />
+        <span className="globe-core" />
+      </div>
+      {nodes.map((node, i) => <span key={node.skill} className={`globe-skill ${i % 4 === 0 ? 'globe-skill-bright' : ''}`} style={{
+        transform: `translate3d(${node.x * 190}px, ${node.y * 190}px, ${node.z * 190}px) translate(-50%, -50%) scale(${node.scale})`,
+        opacity: node.opacity
+      }}>{node.skill}</span>)}
+    </div>
+    <div className="globe-caption"><span className="globe-caption-dot" /> AML <i /> RISK <i /> TECHNOLOGY</div>
+    <div className="globe-float float-one">INVESTIGATIONS</div><div className="globe-float float-two">POLICY INTELLIGENCE</div>
+  </div>
+}
+
 export default function App() {
   const [open,setOpen] = useState(false)
   const {scrollYProgress} = useScroll()
@@ -46,10 +76,8 @@ export default function App() {
           </motion.div>
           <div className="hero-meta"><span>BASED IN INDIA</span><span>01 / 05</span><span>SCROLL TO EXPLORE ↓</span></div>
         </div>
-        <motion.div className="hero-visual" initial={{opacity:0,scale:.96}} animate={{opacity:1,scale:1}} transition={{duration:.9,delay:.2}}>
-          <div className="photo-frame"><img src="https://avatars.githubusercontent.com/u/142963476?v=4" alt="Abhishek Singh" onError={e=>{e.currentTarget.style.display='none'}}/><div className="photo-placeholder"><span className="photo-initials">AS</span><span>PROFILE PORTRAIT</span></div></div>
-          <div className="photo-caption"><span>THE PERSON BEHIND THE PROCESS</span><span>INDIA · 2026</span></div>
-          <div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="hero-stamp"><ShieldCheck size={19}/><span>RISK<br/>MINDED</span></div>
+        <motion.div className="hero-visual" initial={{opacity:0,scale:.94}} animate={{opacity:1,scale:1}} transition={{duration:1,delay:.2}}>
+          <SkillGlobe />
         </motion.div>
       </section>
       <section id="why" className="section page-wrap">
