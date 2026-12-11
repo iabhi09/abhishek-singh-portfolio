@@ -4,8 +4,15 @@ import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, ShieldCh
 
 const fade = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: .6, ease: [0.22, 1, 0.36, 1] as const } } }
 const skills = [
-  'Enhanced Due Diligence','Customer Due Diligence','Fraud Investigations','PEP & Sanctions Screening','Adverse Media','Transaction Monitoring','Risk Assessment','Source of Funds / Wealth','Case Narratives','Quality Control','AML Typologies','Regulatory Research','Prompt Engineering','RAG','Python','Streamlit','Policy Intelligence','Process Automation','SQL','Power BI',
+  'Enhanced Due Diligence','Customer Due Diligence','Fraud Investigations','PEP & Sanctions Screening','Adverse Media','Transaction Monitoring','Risk Assessment','Source of Funds / Wealth','Case Narratives','Quality Control','AML Typologies','Regulatory Research','Prompt Engineering','RAG','Python','Streamlit','Policy Intelligence','Process Automation','SQL','Power BI','Data Visualization','Process Improvement',
   'Analytical Thinking','Attention to Detail','Problem Solving','Clear Communication','Peer Mentoring','Team Collaboration','Ownership & Accountability','Adaptability','Time Management','Decision Making','Learning Agility','Stakeholder Support','Critical Thinking','Prioritisation','Initiative','Resilience','Curiosity','Process Improvement','Documentation','Integrity & Discretion'
+]
+const pillars = [
+  { n:'01', title:'AML & Financial Crime', label:'UNDERSTAND RISK', desc:'CDD, EDD, fraud investigations, PEP and sanctions screening, adverse media, transaction monitoring and risk assessment.', tags:['KYC / CDD','EDD','Fraud','Sanctions','Risk intelligence'] },
+  { n:'02', title:'Data & Process Intelligence', label:'TURN DATA INTO ACTION', desc:'Use data to uncover patterns, communicate insights visually and improve how work gets done.', tags:['SQL','Python','Power BI','Data visualization','Analytics','Process improvement','Quality intelligence'] },
+  { n:'03', title:'AI & Innovation', label:'BUILD USEFUL TOOLS', desc:'Explore practical AI for compliance through retrieval-augmented generation, prompt engineering and workflow automation.', tags:['GenAI','RAG','Prompt engineering','Streamlit','Automation'] },
+  { n:'04', title:'Business & Product Thinking', label:'SOLVE THE RIGHT PROBLEM', desc:'Connect operational experience with customer needs, product thinking, efficiency and measurable business outcomes.', tags:['Problem framing','Product thinking','Operational efficiency','Stakeholder perspective'] },
+  { n:'05', title:'The Person Behind It', label:'HOW I WORK', desc:'Curiosity, ownership and a collaborative mindset shape how I investigate, learn, support teams and turn ideas into action.', tags:['Analytical thinking','Peer mentoring','Communication','Ownership','Adaptability'] },
 ]
 const projects = [
   { n:'01', title:'FinCrime IQ', tag:'POLICY & INVESTIGATION INTELLIGENCE', desc:'An independent, public-source AML/KYC analyst-support prototype exploring policy retrieval, explainable investigation checks and safe synthetic scenarios. Not an official bank product.', stack:['Python','Streamlit','Policy retrieval','Unit testing'], stat:'468', label:'curated passages at a project milestone', href:'https://github.com/iabhi09/fincrime-iq-hdfc-prototype', icon:BrainCircuit },
@@ -65,7 +72,7 @@ export default function App() {
   return <>
     <motion.div className="scroll-progress" style={{scaleX}} />
     <header className="topbar">
-      <a className="brand" href="#top" onClick={()=>setOpen(false)}><span className="brand-mark">AS</span><span>Abhishek Singh<small>FINCRIME · RISK · AI</small></span></a>
+      <a className="brand" href="#top" onClick={()=>setOpen(false)}><span className="brand-mark">AS</span><span>Abhishek Singh<small>AML · DATA · AI · BUSINESS</small></span></a>
       <nav className={open?'nav nav-open':'nav'}>{nav.map(([label,href])=><a key={href} href={href} onClick={()=>setOpen(false)}>{label}</a>)}</nav>
       <div className="header-actions"><a className="resume-link" href="#contact">Let’s connect <ArrowUpRight size={14}/></a></div>
       <button className="menu-toggle" onClick={()=>setOpen(!open)} aria-label="Toggle navigation">{open?<X/>:<Menu/>}</button>
@@ -75,10 +82,10 @@ export default function App() {
         <div className="hero-copy">
           <motion.div initial="hidden" animate="show" variants={{hidden:{},show:{transition:{staggerChildren:.1}}}}>
             <motion.div variants={fade} className="availability"><span className="pulse"/> OPEN TO FINCRIME · RISK · AI OPPORTUNITIES</motion.div>
-            <motion.p variants={fade} className="hero-kicker">AML / KYC PROFESSIONAL · FINANCIAL CRIME · APPLIED AI</motion.p>
+            <motion.p variants={fade} className="hero-kicker">AML · DATA · AI · BUSINESS</motion.p>
             <motion.h1 variants={fade}>Abhishek Singh<span className="hero-period">.</span></motion.h1>
-            <motion.p variants={fade} className="hero-role">Financial Crime & Risk Professional <span>·</span> AI Builder</motion.p>
-            <motion.p variants={fade} className="hero-desc hero-desc-large">I work at the intersection of <em>financial crime, risk intelligence and applied AI</em> — bringing evidence-led thinking to complex investigations and building practical tools for compliance.</motion.p>
+            <motion.p variants={fade} className="hero-role">Financial Crime Professional <span>·</span> Data & AI Explorer <span>·</span> Business-minded Builder</motion.p>
+            <motion.p variants={fade} className="hero-desc hero-desc-large">I connect <em>AML expertise, data analysis, AI and business thinking</em> to understand risk, turn information into insight, improve processes and build practical solutions. And I bring curiosity, ownership and a people-first mindset to everything I do.</motion.p>
             <motion.div variants={fade} className="hero-actions"><a className="button button-light" href="#work">Explore my work <ArrowDownRight size={16}/></a><a className="text-link" href="#contact">Get in touch <ArrowUpRight size={15}/></a></motion.div>
           </motion.div>
           <div className="hero-meta"><span>BASED IN INDIA</span><span>01 / 05</span><span>SCROLL TO EXPLORE ↓</span></div>
@@ -87,8 +94,13 @@ export default function App() {
           <SkillGlobe />
         </motion.div>
       </section>
+      <section id="pillars" className="section pillars-section page-wrap">
+        <Heading n="01" label="THE WAY I THINK & WORK">Five dimensions.<br/><span className="muted">One connected perspective.</span></Heading>
+        <p className="pillars-intro">I don't see AML, data, AI and business as separate lanes. The value is in connecting them — with the right mindset behind the work.</p>
+        <div className="pillars-grid">{pillars.map(p=><Reveal key={p.n} className="pillar-card"><div className="pillar-top"><span>{p.n}</span><span>{p.label}</span></div><h3>{p.title}</h3><p>{p.desc}</p><div className="pillar-tags">{p.tags.map(t=><span key={t}>{t}</span>)}</div></Reveal>)}</div>
+      </section>
       <section id="why" className="section page-wrap">
-        <Heading n="01" label="WHY WORK WITH ME">Curiosity meets<br/><span className="muted">operational discipline.</span></Heading>
+        <Heading n="02" label="WHY WORK WITH ME">Curiosity meets<br/><span className="muted">operational discipline.</span></Heading>
         <div className="why-grid">
           <Reveal className="why-card"><div className="card-top"><span>01</span><ShieldCheck/></div><h3>Financial crime fundamentals</h3><p>Hands-on exposure to EDD, CDD, fraud filing, PEP and sanctions screening, adverse media and risk-based customer reviews.</p><div className="card-metric"><strong>EDD / CDD</strong><span>CORE EXPERIENCE</span></div></Reveal>
           <Reveal className="why-card"><div className="card-top"><span>02</span><ScanSearch/></div><h3>Evidence-led investigations</h3><p>Structured case analysis that separates known facts, risk indicators, alternative explanations, missing information and next checks.</p><div className="card-metric"><strong>1,000+</strong><span>HIGH-RISK PROFILES REVIEWED</span></div></Reveal>
@@ -98,22 +110,22 @@ export default function App() {
         <p className="fine-print">Figures reflect personal experience or stated project milestones, not independently audited business outcomes.</p>
       </section>
       <section id="work" className="section work-section"><div className="page-wrap">
-        <Heading n="02" label="SELECTED WORK">Ideas made<br/><span className="muted">practical.</span></Heading>
+        <Heading n="03" label="SELECTED WORK">Ideas made<br/><span className="muted">practical.</span></Heading>
         <div className="work-intro"><p>Projects at the intersection of financial crime, workflow design and responsible AI. Built to explore real operational problems — not just to fill a portfolio.</p><a className="text-link" href="https://github.com/iabhi09" target="_blank" rel="noreferrer">GitHub profile <ArrowUpRight size={15}/></a></div>
         <div className="project-list">{projects.map(p=><Reveal key={p.n} className="project-row"><div className="project-number">{p.n}</div><div className="project-main"><span className="project-tag">{p.tag}</span><h3>{p.title}</h3><p>{p.desc}</p><div className="chips">{p.stack.map(s=><span key={s}>{s}</span>)}</div>{p.href?<a className="project-link" href={p.href} target="_blank" rel="noreferrer">View project <ArrowUpRight size={14}/></a>:<span className="project-link muted-link">Concept / workflow design</span>}</div><div className="project-aside"><p.icon size={27}/><strong>{p.stat}</strong><span>{p.label}</span></div><ArrowUpRight className="project-arrow" size={20}/></Reveal>)}</div>
       </div></section>
       <section id="experience" className="section page-wrap">
-        <Heading n="03" label="CAREER">Grounded in operations.<br/><span className="muted">Growing through building.</span></Heading>
+        <Heading n="04" label="CAREER">Grounded in operations.<br/><span className="muted">Growing through building.</span></Heading>
         <div className="career-layout"><div className="career-summary"><span className="eyebrow">THE JOURNEY SO FAR</span><p>My work has moved from structured operations into higher-risk financial crime reviews, fraud-focused work and peer support — alongside a growing interest in building useful compliance technology.</p><div className="career-note"><span className="note-dot"/> CURRENTLY WORKING IN FINANCIAL CRIME OPERATIONS</div></div><div className="timeline">{roles.map((r,i)=><Reveal key={r.org} className="timeline-item"><div className="timeline-marker"><span>{i+1}</span></div><div className="timeline-content"><span className="timeline-date">{r.date}</span><h3>{r.role}</h3><h4>{r.org}</h4><span className="timeline-type">{r.type}</span><p>{r.desc}</p><ul>{r.bullets.map(b=><li key={b}>{b}</li>)}</ul></div></Reveal>)}</div></div>
       </section>
       <section id="about" className="section about-section"><div className="page-wrap">
-        <Heading n="04" label="KNOW ABOUT ME">A risk mindset.<br/><span className="muted">A builder's curiosity.</span></Heading>
-        <div className="about-grid"><div className="about-copy"><p className="about-lead">I’m an AML and financial crime professional who enjoys going beyond the checklist.</p><p>My day-to-day experience has taught me how important context, evidence, clear documentation and consistent decision-making are in risk operations. Outside the workflow, I explore how AI, retrieval systems and automation can make compliance work more explainable and efficient.</p><p>I hold a B.Tech in Computer Science and bring that technical foundation into the way I approach investigations, process improvement and product ideas.</p><a className="text-link" href="https://github.com/iabhi09" target="_blank" rel="noreferrer">Explore my GitHub <ArrowUpRight size={15}/></a></div>
+        <Heading n="05" label="KNOW ABOUT ME">A risk mindset.<br/><span className="muted">A builder's curiosity.</span></Heading>
+        <div className="about-grid"><div className="about-copy"><p className="about-lead">I’m a financial crime professional with a technologist’s curiosity and a business-oriented approach to solving problems.</p><p>My day-to-day experience has taught me how important context, evidence, clear documentation and consistent decision-making are in risk operations. Alongside investigations, I use data analysis and visualisation to make patterns easier to understand, explore how AI and retrieval systems can make compliance work more explainable, and look for process improvements that create practical value.</p><p>I hold a B.Tech in Computer Science and bring that technical foundation into the way I approach investigations, process improvement and product ideas.</p><a className="text-link" href="https://github.com/iabhi09" target="_blank" rel="noreferrer">Explore my GitHub <ArrowUpRight size={15}/></a></div>
           <div className="skills-panel"><div className="skills-head"><span>CAPABILITIES & TOOLKIT</span><span>40 SKILLS</span></div><div className="skill-cloud">{skills.map((s,i)=><span className={i<11?'skill-primary':i>=20?'skill-behavioural':''} key={s}>{s}</span>)}</div><div className="education"><span>EDUCATION</span><strong>B.Tech — Computer Science</strong><small>2024 · CGPA 8.35 / 10</small></div></div></div>
       </div></section>
       <section id="contact" className="section contact-section page-wrap">
-        <Heading n="05" label="GET IN TOUCH">Let's make risk<br/><span className="muted">work smarter.</span></Heading>
-        <div className="contact-grid"><div><p className="contact-copy">Open to conversations around AML / KYC, financial crime investigations, risk operations, process improvement and applied AI in compliance.</p><a className="contact-email" href="mailto:s.abhishek0901@gmail.com">s.abhishek0901@gmail.com <ArrowUpRight size={19}/></a><span className="email-note">For professional conversations, collaborations and opportunities.</span></div><div className="contact-links"><a href="https://www.linkedin.com/in/abhishek-singh-50366b258/" target="_blank" rel="noreferrer"><span><Linkedin size={17}/> LinkedIn</span><ArrowUpRight size={16}/></a><a href="https://github.com/iabhi09" target="_blank" rel="noreferrer"><span><Github size={17}/> GitHub</span><ArrowUpRight size={16}/></a><a href="mailto:s.abhishek0901@gmail.com"><span><Mail size={17}/> Email</span><ArrowUpRight size={16}/></a></div></div>
+        <Heading n="06" label="GET IN TOUCH">Let's make risk<br/><span className="muted">work smarter.</span></Heading>
+        <div className="contact-grid"><div><p className="contact-copy">Open to conversations across AML / KYC, financial crime, data analytics and visualisation, process improvement, applied AI and business-focused problem solving.</p><a className="contact-email" href="mailto:s.abhishek0901@gmail.com">s.abhishek0901@gmail.com <ArrowUpRight size={19}/></a><span className="email-note">For professional conversations, collaborations and opportunities.</span></div><div className="contact-links"><a href="https://www.linkedin.com/in/abhishek-singh-50366b258/" target="_blank" rel="noreferrer"><span><Linkedin size={17}/> LinkedIn</span><ArrowUpRight size={16}/></a><a href="https://github.com/iabhi09" target="_blank" rel="noreferrer"><span><Github size={17}/> GitHub</span><ArrowUpRight size={16}/></a><a href="mailto:s.abhishek0901@gmail.com"><span><Mail size={17}/> Email</span><ArrowUpRight size={16}/></a></div></div>
         <div className="footer"><a className="brand" href="#top"><span className="brand-mark">AS</span><span>ABHISHEK SINGH<small>FINCRIME · RISK · AI</small></span></a><span>© 2026 · REACT · TYPESCRIPT · FRAMER MOTION</span><a href="#top">BACK TO TOP ↑</a></div>
       </section>
     </main>
