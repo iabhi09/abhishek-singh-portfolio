@@ -81,7 +81,7 @@ export default function App() {
       <section className="hero page-wrap">
         <div className="hero-copy">
           <motion.div initial="hidden" animate="show" variants={{hidden:{},show:{transition:{staggerChildren:.1}}}}>
-            <motion.div variants={fade} className="availability"><span className="pulse"/> OPEN TO FINCRIME · RISK · AI OPPORTUNITIES</motion.div>
+            <motion.div variants={fade} className="availability"><span className="pulse"/> OPEN TO AML · DATA · AI · BUSINESS OPPORTUNITIES</motion.div>
             <motion.p variants={fade} className="hero-kicker">AML · DATA · AI · BUSINESS</motion.p>
             <motion.h1 variants={fade}>Abhishek Singh<span className="hero-period">.</span></motion.h1>
             <motion.p variants={fade} className="hero-role">Financial Crime Professional <span>·</span> Data & AI Explorer <span>·</span> Business-minded Builder</motion.p>
@@ -126,7 +126,7 @@ export default function App() {
       <section id="contact" className="section contact-section page-wrap">
         <Heading n="06" label="GET IN TOUCH">Let's make risk<br/><span className="muted">work smarter.</span></Heading>
         <div className="contact-grid"><div><p className="contact-copy">Open to conversations across AML / KYC, financial crime, data analytics and visualisation, process improvement, applied AI and business-focused problem solving.</p><a className="contact-email" href="mailto:s.abhishek0901@gmail.com">s.abhishek0901@gmail.com <ArrowUpRight size={19}/></a><span className="email-note">For professional conversations, collaborations and opportunities.</span></div><div className="contact-links"><a href="https://www.linkedin.com/in/abhishek-singh-50366b258/" target="_blank" rel="noreferrer"><span><Linkedin size={17}/> LinkedIn</span><ArrowUpRight size={16}/></a><a href="https://github.com/iabhi09" target="_blank" rel="noreferrer"><span><Github size={17}/> GitHub</span><ArrowUpRight size={16}/></a><a href="mailto:s.abhishek0901@gmail.com"><span><Mail size={17}/> Email</span><ArrowUpRight size={16}/></a></div></div>
-        <div className="footer"><a className="brand" href="#top"><span className="brand-mark">AS</span><span>ABHISHEK SINGH<small>FINCRIME · RISK · AI</small></span></a><span>© 2026 · REACT · TYPESCRIPT · FRAMER MOTION</span><a href="#top">BACK TO TOP ↑</a></div>
+        <div className="footer"><a className="brand" href="#top"><span className="brand-mark">AS</span><span>ABHISHEK SINGH<small>AML · DATA · AI · BUSINESS</small></span></a><span>© 2026 · REACT · TYPESCRIPT · FRAMER MOTION</span><a href="#top">BACK TO TOP ↑</a></div>
       </section>
     </main>
   </>
