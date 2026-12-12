@@ -77,7 +77,7 @@ function WelcomeIntro() {
     } catch {
       // Keep the intro functional when session storage is unavailable.
     }
-    const timer = window.setTimeout(() => setVisible(false), 2450)
+    const timer = window.setTimeout(() => setVisible(false), 4400)
     return () => window.clearTimeout(timer)
   }, [])
   if (!visible) return null
@@ -89,7 +89,7 @@ function WelcomeIntro() {
         <span className="welcome-word word-three">নমস্কার</span>
         <span className="welcome-word word-four">प्रणाम</span>
       </div>
-      <p className="welcome-line">Welcome to my world.</p>
+      <p className="welcome-line">Welcome to my professional world.</p>
     </div>
   </div>
 }
