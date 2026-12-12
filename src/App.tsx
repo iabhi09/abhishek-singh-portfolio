@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { motion, useScroll, useSpring } from 'framer-motion'
-import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, ShieldCheck, ScanSearch, BrainCircuit, Workflow, FileSearch } from 'lucide-react'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
+import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, ShieldCheck, ScanSearch, BrainCircuit, Workflow, FileSearch, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 
 const fade = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: .6, ease: [0.22, 1, 0.36, 1] as const } } }
 const skills = [
@@ -30,6 +30,53 @@ function Reveal({ children, className = '' }: { children: React.ReactNode; class
 }
 function Heading({ n, label, children }: { n:string; label:string; children:React.ReactNode }) {
   return <div className="section-head"><div className="section-index"><span>{n}</span><i />{label}</div><h2>{children}</h2></div>
+}
+
+function PillarsSlider() {
+  const [active, setActive] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const prefersReducedMotion = useReducedMotion()
+
+  useEffect(() => {
+    if (paused || hovered || prefersReducedMotion) return
+    const timer = window.setInterval(() => setActive(current => (current + 1) % pillars.length), 7800)
+    return () => window.clearInterval(timer)
+  }, [paused, hovered, prefersReducedMotion])
+
+  const previous = () => setActive(current => (current - 1 + pillars.length) % pillars.length)
+  const next = () => setActive(current => (current + 1) % pillars.length)
+  const slide = pillars[active]
+
+  return <div className="pillars-slider" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocusCapture={() => setHovered(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHovered(false) }} aria-roledescription="carousel" aria-label="Five dimensions of my professional perspective">
+    <div className="pillars-slider-stage">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.article key={slide.n} className="pillar-slide"
+          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 34 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: -24 }}
+          transition={{ duration: prefersReducedMotion ? .18 : .8, ease: [0.22, 1, 0.36, 1] }}
+          drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={.12}
+          onDragEnd={(_, info) => { if (info.offset.x < -65) next(); else if (info.offset.x > 65) previous() }}
+          role="group" aria-roledescription="slide" aria-label={`${active + 1} of ${pillars.length}: ${slide.title}`}>
+          <div className="pillar-top"><span>{slide.n}</span><span>{slide.label}</span></div>
+          <h3>{slide.title}</h3>
+          <p>{slide.desc}</p>
+          <div className="pillar-tags">{slide.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+        </motion.article>
+      </AnimatePresence>
+    </div>
+    <div className="pillars-slider-controls">
+      <div className="pillars-slider-count"><span>{String(active + 1).padStart(2, '0')}</span><i /><span>{String(pillars.length).padStart(2, '0')}</span></div>
+      <div className="pillars-slider-dots" role="group" aria-label="Choose a slide">{pillars.map((item, index) => <button key={item.n} type="button" className={index === active ? 'active' : ''} onClick={() => setActive(index)} aria-label={`Show slide ${index + 1}: ${item.title}`} aria-current={index === active ? 'true' : undefined} />)}</div>
+      <div className="pillars-slider-actions">
+        <button type="button" onClick={previous} aria-label="Previous slide"><ChevronLeft size={17}/></button>
+        <button type="button" onClick={next} aria-label="Next slide"><ChevronRight size={17}/></button>
+        <button type="button" onClick={() => setPaused(value => !value)} aria-label={paused ? 'Resume automatic slides' : 'Pause automatic slides'} title={paused ? 'Play' : 'Pause'}>{paused ? <Play size={14}/> : <Pause size={14}/>}</button>
+      </div>
+    </div>
+    <p className="pillars-slider-hint">AUTO-ROTATES SLOWLY · SWIPE OR USE THE ARROWS</p>
+  </div>
 }
 
 function SkillGlobe() {
@@ -128,7 +175,7 @@ export default function App() {
       <section id="pillars" className="section pillars-section page-wrap">
         <Heading n="01" label="THE WAY I THINK & WORK">Five dimensions.<br/><span className="muted">One connected perspective.</span></Heading>
         <p className="pillars-intro">I don't see AML, data, AI and business as separate lanes. The value is in connecting them — with the right mindset behind the work.</p>
-        <div className="pillars-grid">{pillars.map(p=><Reveal key={p.n} className="pillar-card"><div className="pillar-top"><span>{p.n}</span><span>{p.label}</span></div><h3>{p.title}</h3><p>{p.desc}</p><div className="pillar-tags">{p.tags.map(t=><span key={t}>{t}</span>)}</div></Reveal>)}</div>
+        <PillarsSlider />
       </section>
       <section id="why" className="section page-wrap">
         <Heading n="02" label="WHY WORK WITH ME">Curiosity meets<br/><span className="muted">operational discipline.</span></Heading>
