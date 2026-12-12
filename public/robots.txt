@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://iabhi09.github.io/abhishek-singh-portfolio/sitemap.xml
