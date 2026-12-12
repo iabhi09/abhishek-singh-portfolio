@@ -145,13 +145,13 @@
 
 
 /* Brief multilingual welcome intro */
-.welcome-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#090a0c;animation:welcome-exit .28s ease 2.12s forwards}
+.welcome-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#090a0c;animation:welcome-exit .35s ease 4.05s forwards}
 .welcome-content{position:relative;width:min(90vw,700px);height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .welcome-greetings{position:relative;width:100%;height:72px;display:grid;place-items:center}
-.welcome-word{position:absolute;opacity:0;color:var(--white);font-size:clamp(42px,8vw,76px);font-weight:600;letter-spacing:-.065em;line-height:1.1;animation:welcome-word .43s ease both}
-.word-one{animation-delay:0s}.word-two{animation-delay:.42s}.word-three{animation-delay:.84s}.word-four{animation-delay:1.26s}
-.welcome-line{margin:20px 0 0;color:var(--accent);font-size:clamp(13px,2vw,17px);letter-spacing:.015em;opacity:0;animation:welcome-line .58s ease 1.68s both}
-@keyframes welcome-word{0%{opacity:0;transform:translateY(12px) scale(.98)}18%,78%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-8px) scale(1.01)}}
+.welcome-word{position:absolute;opacity:0;color:var(--white);font-size:clamp(42px,8vw,76px);font-weight:600;letter-spacing:-.065em;line-height:1.1;animation:welcome-word .72s ease both}
+.word-one{animation-delay:0s}.word-two{animation-delay:.78s}.word-three{animation-delay:1.56s}.word-four{animation-delay:2.34s}
+.welcome-line{margin:20px 0 0;color:var(--accent);font-size:clamp(13px,2vw,17px);letter-spacing:.015em;opacity:0;animation:welcome-line .65s ease 3.12s both}
+@keyframes welcome-word{0%{opacity:0;transform:translateY(12px) scale(.98)}18%,82%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-8px) scale(1.01)}}
 @keyframes welcome-line{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}
 @keyframes welcome-exit{to{opacity:0;visibility:hidden;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){.welcome-screen{animation-duration:.12s;animation-delay:0s}.welcome-word,.welcome-line{animation-duration:.12s;animation-delay:0s}.welcome-word{opacity:1}.welcome-word:not(.word-one){display:none}}
