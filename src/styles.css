@@ -130,3 +130,15 @@
 @keyframes skills-train-reverse{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @media(max-width:650px){.skills-marquee{margin-top:40px}.marquee-skill{font-size:9px;padding:9px 11px}.skills-marquee-heading{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.skills-marquee-track{animation:none;flex-wrap:wrap;width:100%}.skills-marquee-window{mask-image:none}}
+
+/* Latest updates: crawlable project notes in the existing visual language */
+.insights-intro{max-width:650px;margin:-25px 0 34px;color:var(--muted);font-size:13px;line-height:1.9}
+.insights-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.insight-card{min-height:270px;padding:24px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-start}
+.insight-label{font:8px var(--mono);letter-spacing:.12em;color:var(--accent)}
+.insight-card h3{font-size:21px;letter-spacing:-.045em;margin:25px 0 10px}
+.insight-card p{font-size:11px;line-height:1.9;color:var(--muted);margin:0 0 18px}
+.insight-card a{display:inline-flex;align-items:center;gap:7px;margin-top:auto;color:var(--accent);font-size:10px}
+.insight-status{margin-top:auto;padding:7px 9px;border:1px solid var(--line);color:#aeb8bb;font:8px var(--mono);letter-spacing:.08em}
+@media(max-width:850px){.insights-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.insight-card:last-child{grid-column:1/-1}}
+@media(max-width:650px){.insights-grid{grid-template-columns:1fr}.insight-card,.insight-card:last-child{grid-column:auto;min-height:220px}.insights-intro{margin-top:-10px}}
