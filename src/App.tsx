@@ -221,6 +221,19 @@ export default function App() {
           <Reveal className="insight-card"><span className="insight-label">PRODUCT EXPLORATION</span><h3>AML quality intelligence</h3><p>Exploring how quality-review information can be organised into recurring error themes, process insights and clearer operational reporting. This remains a concept, not a deployed product.</p><span className="insight-status">CONCEPT STAGE</span></Reveal>
           <Reveal className="insight-card"><span className="insight-label">DIGITAL INITIATIVE</span><h3>MamaNestLe</h3><p>A digital initiative exploring trusted postpartum recovery guidance, thoughtful user experience and a gradual, service-led approach.</p><a href="https://github.com/iabhi09/MamaNestLe-Website" target="_blank" rel="noreferrer">Explore the MamaNestLe website project <ArrowUpRight size={14}/></a></Reveal>
         </div>
+        <div className="subscribe-panel">
+          <div className="subscribe-copy">
+            <span className="insight-label">STAY IN THE LOOP</span>
+            <h3>Good insights, delivered.</h3>
+            <p>Subscribe to receive occasional updates when I publish new ideas, projects and insights across financial crime, data and AI.</p>
+          </div>
+          <form className="subscribe-form" onSubmit={event => event.preventDefault()} aria-label="Subscribe to latest updates">
+            <label className="sr-only" htmlFor="insights-email">Email address</label>
+            <input id="insights-email" type="email" placeholder="Your email address" autoComplete="email" disabled aria-describedby="subscribe-note" />
+            <button type="button" disabled>Subscribe <ArrowUpRight size={15}/></button>
+            <span id="subscribe-note" className="subscribe-note">Email subscriptions will be enabled during the final setup.</span>
+          </form>
+        </div>
       </section>
       <section id="contact" className="section contact-section page-wrap">
         <Heading n="07" label="GET IN TOUCH">Let's make risk<br/><span className="muted">work smarter.</span></Heading>
