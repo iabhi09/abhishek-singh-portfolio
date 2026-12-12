@@ -13,8 +13,9 @@ export function initialiseAnalytics() {
   if (!measurementId || !/^G-[A-Z0-9]+$/.test(measurementId)) return
 
   window.dataLayer = window.dataLayer || []
-  window.gtag = (...args: unknown[]) => {
-    window.dataLayer?.push(args)
+  // Use Google's standard gtag queue format so commands are processed reliably.
+  window.gtag = function (..._args: unknown[]) {
+    window.dataLayer?.push(arguments)
   }
 
   const script = document.createElement('script')
