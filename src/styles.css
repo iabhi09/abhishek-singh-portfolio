@@ -131,19 +131,6 @@
 @media(max-width:650px){.skills-marquee{margin-top:40px}.marquee-skill{font-size:9px;padding:9px 11px}.skills-marquee-heading{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.skills-marquee-track{animation:none;flex-wrap:wrap;width:100%}.skills-marquee-window{mask-image:none}}
 
-/* Latest updates: crawlable project notes in the existing visual language */
-.insights-intro{max-width:650px;margin:-25px 0 34px;color:var(--muted);font-size:13px;line-height:1.9}
-.insights-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.insight-card{min-height:270px;padding:24px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-start}
-.insight-label{font:8px var(--mono);letter-spacing:.12em;color:var(--accent)}
-.insight-card h3{font-size:21px;letter-spacing:-.045em;margin:25px 0 10px}
-.insight-card p{font-size:11px;line-height:1.9;color:var(--muted);margin:0 0 18px}
-.insight-card a{display:inline-flex;align-items:center;gap:7px;margin-top:auto;color:var(--accent);font-size:10px}
-.insight-status{margin-top:auto;padding:7px 9px;border:1px solid var(--line);color:#aeb8bb;font:8px var(--mono);letter-spacing:.08em}
-@media(max-width:850px){.insights-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.insight-card:last-child{grid-column:1/-1}}
-@media(max-width:650px){.insights-grid{grid-template-columns:1fr}.insight-card,.insight-card:last-child{grid-column:auto;min-height:220px}.insights-intro{margin-top:-10px}}
-
-
 /* Multilingual welcome intro — softer easing and gentler transitions */
 .welcome-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#090a0c;padding:24px;animation:welcome-exit .55s cubic-bezier(.4,0,.2,1) 5.8s forwards}
 .welcome-content{position:relative;width:min(92vw,760px);min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -199,16 +186,34 @@
 }
 
 
-/* Subscription callout beneath Latest Updates & Insights — backend connection pending */
-.subscribe-panel{margin-top:18px;padding:clamp(24px,4vw,38px);border:1px solid var(--line);background:linear-gradient(115deg,#121719 0%,#101315 72%,#151b13 100%);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:34px}
-.subscribe-copy h3{font-size:clamp(23px,3vw,31px);letter-spacing:-.05em;margin:14px 0 9px}
-.subscribe-copy p{max-width:520px;margin:0;color:var(--muted);font-size:12px;line-height:1.9}
-.subscribe-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px}
-.subscribe-form input{min-width:0;width:100%;padding:14px 15px;border:1px solid #394144;background:#0b0e10;color:#e5e9e4;font:11px var(--mono);border-radius:0}
-.subscribe-form input::placeholder{color:#778184}
-.subscribe-form input:disabled{opacity:.72;cursor:not-allowed}
-.subscribe-form button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 17px;border:1px solid var(--accent);background:var(--accent);color:#11150d;font-size:11px;font-weight:700;white-space:nowrap}
-.subscribe-form button:disabled{opacity:.58;cursor:not-allowed}
-.subscribe-note{grid-column:1/-1;color:#7d8789;font-size:9px;line-height:1.6}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:650px){.subscribe-panel{grid-template-columns:1fr;gap:22px;padding:23px 19px}.subscribe-form{grid-template-columns:1fr}.subscribe-form button{min-height:44px}.subscribe-note{font-size:8px}}
+/* Interactive Innovation Lab */
+.lab-intro{max-width:700px;margin:-25px 0 34px;color:var(--muted);font-size:13px;line-height:1.9}
+.lab-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:14px;align-items:stretch}
+.lab-case,.lab-automation{padding:clamp(22px,3.5vw,34px);border:1px solid var(--line);background:var(--panel)}
+.lab-case{background:linear-gradient(135deg,#121719 0%,#0e1113 72%,#151b13 100%)}
+.lab-case-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#899395;font:8px var(--mono);letter-spacing:.1em}
+.lab-case-meta span:first-child{color:var(--accent)}
+.lab-case h3,.lab-automation h3{font-size:clamp(23px,3vw,32px);line-height:1.18;letter-spacing:-.05em;margin:25px 0 12px}
+.lab-case-intro{max-width:650px;color:var(--muted);font-size:12px;line-height:1.85;margin:0 0 24px}
+.lab-signal-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:23px}
+.lab-signal-tabs button{min-height:48px;padding:9px 10px;text-align:left;border:1px solid var(--line);background:#0b0e10;color:#aab3b4;font:9px var(--mono);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.lab-signal-tabs button span{display:block;margin-top:5px;font:600 10px Arial,sans-serif;color:inherit}
+.lab-signal-tabs button.active{border-color:var(--accent);background:#171d13;color:var(--accent)}
+.lab-detail-label{display:block;color:var(--accent);font:8px var(--mono);letter-spacing:.12em}
+.lab-signal-detail{border-top:1px solid var(--line);padding-top:20px}
+.lab-signal-detail>p{color:var(--muted);font-size:11px;line-height:1.85;margin:8px 0 18px}
+.lab-signal-detail .lab-cue{color:var(--white);font-size:13px}
+.lab-signal-detail ul{padding-left:18px;margin:9px 0 0;color:var(--muted);font-size:11px;line-height:1.9}
+.lab-signal-detail li+li{margin-top:5px}
+.lab-automation{display:flex;flex-direction:column}
+.lab-automation h3{font-size:clamp(21px,2.5vw,27px);margin:15px 0 24px}
+.lab-flow{display:grid;gap:0}
+.lab-flow>div{display:flex;gap:13px;padding:13px 0;border-top:1px solid var(--line)}
+.lab-flow>div>span{color:var(--accent);font:10px var(--mono);padding-top:2px}
+.lab-flow p{margin:0;display:grid;gap:4px}
+.lab-flow strong{font-size:12px;font-weight:600}
+.lab-flow small{color:var(--muted);font-size:10px;line-height:1.65}
+.lab-automation-note{margin:auto 0 0;padding-top:18px;color:#899395;font-size:10px;line-height:1.8}
+.lab-disclaimer{margin:16px 0 0;color:#778184;font-size:9px;line-height:1.7}
+@media(max-width:850px){.lab-layout{grid-template-columns:1fr}.lab-automation h3{max-width:600px}}
+@media(max-width:520px){.lab-intro{margin-top:-10px}.lab-case,.lab-automation{padding:21px 17px}.lab-signal-tabs{grid-template-columns:1fr}.lab-signal-tabs button{display:flex;align-items:center;gap:12px;min-height:42px}.lab-signal-tabs button span{display:inline;margin:0}.lab-case-meta{font-size:7px}}
