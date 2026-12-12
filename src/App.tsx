@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
 import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, ShieldCheck, ScanSearch, BrainCircuit, Workflow, FileSearch } from 'lucide-react'
 
@@ -64,12 +64,43 @@ function SkillGlobe() {
   </div>
 }
 
+
+function WelcomeIntro() {
+  const [visible, setVisible] = useState(true)
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem('as-welcome-seen') === '1') {
+        setVisible(false)
+        return
+      }
+      sessionStorage.setItem('as-welcome-seen', '1')
+    } catch {
+      // Keep the intro functional when session storage is unavailable.
+    }
+    const timer = window.setTimeout(() => setVisible(false), 2450)
+    return () => window.clearTimeout(timer)
+  }, [])
+  if (!visible) return null
+  return <div className="welcome-screen" role="status" aria-label="Welcome">
+    <div className="welcome-content">
+      <div className="welcome-greetings" aria-hidden="true">
+        <span className="welcome-word word-one">Hello</span>
+        <span className="welcome-word word-two">नमस्ते</span>
+        <span className="welcome-word word-three">নমস্কার</span>
+        <span className="welcome-word word-four">प्रणाम</span>
+      </div>
+      <p className="welcome-line">Welcome to my world.</p>
+    </div>
+  </div>
+}
+
 export default function App() {
   const [open,setOpen] = useState(false)
   const {scrollYProgress} = useScroll()
   const scaleX = useSpring(scrollYProgress,{stiffness:100,damping:30,restDelta:.001})
   const nav = [['Perspective','#pillars'],['Why me','#why'],['Work','#work'],['Insights','#insights'],['Experience','#experience'],['About','#about'],['Contact','#contact']]
   return <>
+    <WelcomeIntro />
     <motion.div className="scroll-progress" style={{scaleX}} />
     <header className="topbar">
       <a className="brand" href="#top" onClick={()=>setOpen(false)}><span className="brand-mark">AS</span><span>Abhishek Singh<small>AML · DATA · AI · BUSINESS</small></span></a>
