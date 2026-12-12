@@ -141,11 +141,48 @@ function WelcomeIntro() {
   </div>
 }
 
+
+function InnovationLab() {
+  const [activeSignal, setActiveSignal] = useState(0)
+  const signals = [
+    { label:'Activity shift', cue:'A business account that usually shows steady, predictable activity begins showing a sharp and sustained change.', why:'A change in activity can be meaningful when it is inconsistent with the customer’s known business profile. A change alone is not proof of wrongdoing.', checks:['Compare the pattern with the account’s historical activity.','Revisit the stated business model and expected account use.','Look for a plausible, documented explanation before drawing conclusions.'] },
+    { label:'New counterparties', cue:'The account begins interacting with several counterparties that were not part of its earlier pattern.', why:'New relationships may change the risk context. The important question is whether the counterparties and payment purpose make sense for the stated business.', checks:['Understand the purpose and commercial context of the relationships.','Review available counterparty and transaction information.','Record what is known, what is missing and what needs clarification.'] },
+    { label:'Profile mismatch', cue:'The observed activity appears difficult to reconcile with the business description or expected account purpose.', why:'A mismatch is a prompt to verify context, not a conclusion. Reliable analysis separates verified facts from assumptions and unresolved questions.', checks:['Re-check the customer profile and supporting information.','Identify the specific facts that do not align.','Escalate or seek clarification only through the appropriate review process.'] }
+  ]
+  const selected = signals[activeSignal]
+  return <div className="lab-layout">
+    <div className="lab-case">
+      <div className="lab-case-meta"><span>SIMULATION 001</span><span>FICTIONAL TRAINING SCENARIO</span></div>
+      <h3>When the activity no longer matches the story.</h3>
+      <p className="lab-case-intro">Imagine reviewing a fictional business account. Something has changed. Explore each signal to see how an investigator can move from an observation to a structured next check.</p>
+      <div className="lab-signal-tabs" role="group" aria-label="Choose a fictional risk signal">
+        {signals.map((signal,index)=><button key={signal.label} type="button" className={activeSignal===index?'active':''} onClick={()=>setActiveSignal(index)} aria-pressed={activeSignal===index}>{String(index+1).padStart(2,'0')} <span>{signal.label}</span></button>)}
+      </div>
+      <div className="lab-signal-detail" aria-live="polite">
+        <span className="lab-detail-label">OBSERVATION</span><p className="lab-cue">{selected.cue}</p>
+        <span className="lab-detail-label">WHY IT MATTERS</span><p>{selected.why}</p>
+        <span className="lab-detail-label">PRACTICAL NEXT CHECKS</span><ul>{selected.checks.map(check=><li key={check}>{check}</li>)}</ul>
+      </div>
+    </div>
+    <aside className="lab-automation">
+      <span className="lab-detail-label">THE INNOVATION QUESTION</span>
+      <h3>Where can AI help — and where must people stay in control?</h3>
+      <div className="lab-flow">
+        <div><span>01</span><p><strong>Organise</strong><small>Bring relevant information into one review view.</small></p></div>
+        <div><span>02</span><p><strong>Surface</strong><small>Highlight changes, missing context and useful sources.</small></p></div>
+        <div><span>03</span><p><strong>Verify</strong><small>Keep evidence and source context visible to the analyst.</small></p></div>
+        <div><span>04</span><p><strong>Decide</strong><small>Leave judgement, conclusions and escalation with the human reviewer.</small></p></div>
+      </div>
+      <p className="lab-automation-note">Automation can support attention and consistency. It should not invent evidence or make unsupported compliance decisions.</p>
+    </aside>
+  </div>
+}
+
 export default function App() {
   const [open,setOpen] = useState(false)
   const {scrollYProgress} = useScroll()
   const scaleX = useSpring(scrollYProgress,{stiffness:100,damping:30,restDelta:.001})
-  const nav = [['Perspective','#pillars'],['Why me','#why'],['Work','#work'],['Insights','#insights'],['Experience','#experience'],['About','#about'],['Contact','#contact']]
+  const nav = [['Perspective','#pillars'],['Why me','#why'],['Work','#work'],['Innovation Lab','#lab'],['Experience','#experience'],['About','#about'],['Contact','#contact']]
   return <>
     <WelcomeIntro />
     <motion.div className="scroll-progress" style={{scaleX}} />
@@ -213,29 +250,11 @@ export default function App() {
           <p className="skills-marquee-note">A continuous snapshot of the capabilities I bring to investigations, analysis, innovation and collaboration.</p>
         </div>
       </div></section>
-      <section id="insights" className="section insights-section page-wrap">
-        <Heading n="06" label="LATEST UPDATES & INSIGHTS">Learning in public.<br/><span className="muted">Building with purpose.</span></Heading>
-        <p className="insights-intro">A snapshot of ongoing exploration across financial crime, applied AI and practical technology. Each item is labelled by its actual project stage.</p>
-        <div className="insights-grid">
-          <Reveal className="insight-card"><span className="insight-label">PRACTITIONER PERSPECTIVE</span><h3>AI in AML: Human judgement first</h3><p>A practical framework for policy-grounded retrieval, evidence traceability, responsible automation and human review in financial crime operations.</p><a href="/abhishek-singh-portfolio/insights/ai-in-aml-human-judgement/">Read the AI in AML article <ArrowUpRight size={14}/></a></Reveal>
-          <Reveal className="insight-card"><span className="insight-label">OPEN-SOURCE PROTOTYPE</span><h3>FinCrime IQ</h3><p>An independent public-source AML/KYC policy intelligence prototype exploring retrieval-grounded answers, source context and responsible abstention when information is not covered by the available documents.</p><a href="/abhishek-singh-portfolio/insights/fincrime-iq/" target="_blank" rel="noreferrer">Read the FinCrime IQ project note <ArrowUpRight size={14}/></a><a href="https://github.com/iabhi09/fincrime-iq-hdfc-prototype" target="_blank" rel="noreferrer">Explore the open-source prototype <ArrowUpRight size={14}/></a></Reveal>
-          <Reveal className="insight-card"><span className="insight-label">PRODUCT EXPLORATION</span><h3>AML quality intelligence</h3><p>Exploring how quality-review information can be organised into recurring error themes, process insights and clearer operational reporting. This remains a concept, not a deployed product.</p><a href="/abhishek-singh-portfolio/insights/aml-quality-intelligence/" target="_blank" rel="noreferrer">Read the AML quality intelligence concept <ArrowUpRight size={14}/></a><span className="insight-status">CONCEPT STAGE</span></Reveal>
-          <Reveal className="insight-card"><span className="insight-label">DIGITAL INITIATIVE</span><h3>MamaNestLe</h3><p>A digital initiative exploring trusted postpartum recovery guidance, thoughtful user experience and a gradual, service-led approach.</p><a href="/abhishek-singh-portfolio/insights/mamanestle/" target="_blank" rel="noreferrer">Read the MamaNestLe project note <ArrowUpRight size={14}/></a><a href="/abhishek-singh-portfolio/insights/postpartum-support-india/" target="_blank" rel="noreferrer">Read the postpartum support guide <ArrowUpRight size={14}/></a><a href="https://github.com/iabhi09/MamaNestLe-Website" target="_blank" rel="noreferrer">Explore the MamaNestLe website project <ArrowUpRight size={14}/></a></Reveal>
-          <Reveal className="insight-card"><span className="insight-label">WORKFLOW AUTOMATION</span><h3>AML Quality Feedback Automation</h3><p>A workflow design concept for consolidating review feedback and routing relevant notifications by account, with clear safeguards and human review.</p><a href="/abhishek-singh-portfolio/insights/aml-quality-feedback-automation/" target="_blank" rel="noreferrer">Read the workflow case study <ArrowUpRight size={14}/></a></Reveal>
-        </div>
-        <div className="subscribe-panel">
-          <div className="subscribe-copy">
-            <span className="insight-label">STAY IN THE LOOP</span>
-            <h3>Good insights, delivered.</h3>
-            <p>Subscribe to receive occasional updates when I publish new ideas, projects and insights across financial crime, data and AI.</p>
-          </div>
-          <form className="subscribe-form" onSubmit={event => event.preventDefault()} aria-label="Subscribe to latest updates">
-            <label className="sr-only" htmlFor="insights-email">Email address</label>
-            <input id="insights-email" type="email" placeholder="Your email address" autoComplete="email" disabled aria-describedby="subscribe-note" />
-            <button type="button" disabled>Subscribe <ArrowUpRight size={15}/></button>
-            <span id="subscribe-note" className="subscribe-note">Email subscriptions will be enabled during the final setup.</span>
-          </form>
-        </div>
+      <section id="lab" className="section lab-section page-wrap">
+        <Heading n="06" label="INTERACTIVE THINKING">A case to explore.<br/><span className="muted">A process to rethink.</span></Heading>
+        <p className="lab-intro">A small, fictional financial crime scenario showing how I approach observations, evidence, investigation checks and responsible automation. Explore the signals and see how the thinking changes.</p>
+        <InnovationLab />
+        <p className="lab-disclaimer">Educational demonstration only. All details are fictional and synthetic; this is not a real case, a compliance decision or a substitute for an organisation’s policies and procedures.</p>
       </section>
       <section id="contact" className="section contact-section page-wrap">
         <Heading n="07" label="GET IN TOUCH">Let's make risk<br/><span className="muted">work smarter.</span></Heading>
