@@ -144,14 +144,17 @@
 @media(max-width:650px){.insights-grid{grid-template-columns:1fr}.insight-card,.insight-card:last-child{grid-column:auto;min-height:220px}.insights-intro{margin-top:-10px}}
 
 
-/* Brief multilingual welcome intro */
-.welcome-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#090a0c;animation:welcome-exit .35s ease 4.05s forwards}
-.welcome-content{position:relative;width:min(90vw,700px);height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.welcome-greetings{position:relative;width:100%;height:72px;display:grid;place-items:center}
-.welcome-word{position:absolute;opacity:0;color:var(--white);font-size:clamp(42px,8vw,76px);font-weight:600;letter-spacing:-.065em;line-height:1.1;animation:welcome-word .72s ease both}
-.word-one{animation-delay:0s}.word-two{animation-delay:.78s}.word-three{animation-delay:1.56s}.word-four{animation-delay:2.34s}
-.welcome-line{margin:20px 0 0;color:var(--accent);font-size:clamp(13px,2vw,17px);letter-spacing:.015em;opacity:0;animation:welcome-line .65s ease 3.12s both}
+/* Multilingual welcome intro — standard pacing, readable closing line */
+.welcome-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#090a0c; padding:24px; animation:welcome-exit .4s ease 5.95s forwards}
+.welcome-content{position:relative;width:min(92vw,760px);min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.welcome-greetings{position:relative;width:100%;height:82px;display:grid;place-items:center}
+.welcome-word{position:absolute;opacity:0;color:var(--white);font-size:clamp(42px,8vw,76px);font-weight:600;letter-spacing:-.065em;line-height:1.1;animation:welcome-word .86s ease both}
+.word-one{animation-delay:0s}.word-two{animation-delay:1s}.word-three{animation-delay:2s}.word-four{animation-delay:3s}
+.welcome-line{margin:24px 0 0;color:var(--white);font-size:clamp(18px,3.2vw,25px);font-weight:500;line-height:1.45;letter-spacing:-.025em;text-align:center;opacity:0;animation:welcome-line .7s ease 4.05s both}
+.welcome-accent{color:var(--accent);font-weight:700}
 @keyframes welcome-word{0%{opacity:0;transform:translateY(12px) scale(.98)}18%,82%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-8px) scale(1.01)}}
-@keyframes welcome-line{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes welcome-line{0%{opacity:0;transform:translateY(9px)}100%{opacity:1;transform:translateY(0)}}
 @keyframes welcome-exit{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media(max-width:480px){.welcome-screen{padding:20px}.welcome-content{width:100%;min-height:160px}.welcome-greetings{height:72px}.welcome-line{max-width:330px;margin-top:20px;font-size:clamp(18px,5vw,22px);line-height:1.5}}
+@media(max-width:350px){.welcome-word{font-size:40px}.welcome-line{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.welcome-screen{animation-duration:.12s;animation-delay:0s}.welcome-word,.welcome-line{animation-duration:.12s;animation-delay:0s}.welcome-word{opacity:1}.welcome-word:not(.word-one){display:none}}
