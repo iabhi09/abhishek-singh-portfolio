@@ -68,12 +68,12 @@ export default function App() {
   const [open,setOpen] = useState(false)
   const {scrollYProgress} = useScroll()
   const scaleX = useSpring(scrollYProgress,{stiffness:100,damping:30,restDelta:.001})
-  const nav = [['Perspective','#pillars'],['Why me','#why'],['Work','#work'],['Experience','#experience'],['About','#about'],['Contact','#contact']]
+  const nav = [['Perspective','#pillars'],['Why me','#why'],['Work','#work'],['Insights','#insights'],['Experience','#experience'],['About','#about'],['Contact','#contact']]
   return <>
     <motion.div className="scroll-progress" style={{scaleX}} />
     <header className="topbar">
       <a className="brand" href="#top" onClick={()=>setOpen(false)}><span className="brand-mark">AS</span><span>Abhishek Singh<small>AML · DATA · AI · BUSINESS</small></span></a>
-      <nav className={open?'nav nav-open':'nav'}>{nav.map(([label,href])=><a key={href} href={href} onClick={()=>setOpen(false)}>{label}</a>)}</nav>
+      <nav aria-label="Main navigation" className={open?'nav nav-open':'nav'}>{nav.map(([label,href])=><a key={href} href={href} onClick={()=>setOpen(false)}>{label}</a>)}</nav>
       <div className="header-actions"><a className="resume-link" href="#contact">Let’s connect <ArrowUpRight size={14}/></a></div>
       <button className="menu-toggle" onClick={()=>setOpen(!open)} aria-label="Toggle navigation">{open?<X/>:<Menu/>}</button>
     </header>
@@ -135,8 +135,17 @@ export default function App() {
           <p className="skills-marquee-note">A continuous snapshot of the capabilities I bring to investigations, analysis, innovation and collaboration.</p>
         </div>
       </div></section>
+      <section id="insights" className="section insights-section page-wrap">
+        <Heading n="06" label="LATEST UPDATES & INSIGHTS">Learning in public.<br/><span className="muted">Building with purpose.</span></Heading>
+        <p className="insights-intro">A snapshot of ongoing exploration across financial crime, applied AI and practical technology. Each item is labelled by its actual project stage.</p>
+        <div className="insights-grid">
+          <Reveal className="insight-card"><span className="insight-label">OPEN-SOURCE PROTOTYPE</span><h3>FinCrime IQ</h3><p>An independent public-source AML/KYC policy intelligence prototype exploring retrieval-grounded answers, source context and responsible abstention when information is not covered by the available documents.</p><a href="https://github.com/iabhi09/fincrime-iq-hdfc-prototype" target="_blank" rel="noreferrer">Explore the FinCrime IQ project <ArrowUpRight size={14}/></a></Reveal>
+          <Reveal className="insight-card"><span className="insight-label">PRODUCT EXPLORATION</span><h3>AML quality intelligence</h3><p>Exploring how quality-review information can be organised into recurring error themes, process insights and clearer operational reporting. This remains a concept, not a deployed product.</p><span className="insight-status">CONCEPT STAGE</span></Reveal>
+          <Reveal className="insight-card"><span className="insight-label">DIGITAL INITIATIVE</span><h3>MamaNestLe</h3><p>A digital initiative exploring trusted postpartum recovery guidance, thoughtful user experience and a gradual, service-led approach.</p><a href="https://github.com/iabhi09/MamaNestLe-Website" target="_blank" rel="noreferrer">Explore the MamaNestLe website project <ArrowUpRight size={14}/></a></Reveal>
+        </div>
+      </section>
       <section id="contact" className="section contact-section page-wrap">
-        <Heading n="06" label="GET IN TOUCH">Let's make risk<br/><span className="muted">work smarter.</span></Heading>
+        <Heading n="07" label="GET IN TOUCH">Let's make risk<br/><span className="muted">work smarter.</span></Heading>
         <div className="contact-grid"><div><p className="contact-copy">Open to conversations across AML / KYC, financial crime, data analytics and visualisation, process improvement, applied AI and business-focused problem solving.</p><a className="contact-email" href="mailto:s.abhishek0901@gmail.com">s.abhishek0901@gmail.com <ArrowUpRight size={19}/></a><span className="email-note">For professional conversations, collaborations and opportunities.</span></div><div className="contact-links"><a href="https://www.linkedin.com/in/abhishek-singh-50366b258/" target="_blank" rel="noreferrer"><span><Linkedin size={17}/> LinkedIn</span><ArrowUpRight size={16}/></a><a href="https://github.com/iabhi09" target="_blank" rel="noreferrer"><span><Github size={17}/> GitHub</span><ArrowUpRight size={16}/></a><a href="mailto:s.abhishek0901@gmail.com"><span><Mail size={17}/> Email</span><ArrowUpRight size={16}/></a></div></div>
         <div className="footer"><a className="brand" href="#top"><span className="brand-mark">AS</span><span>ABHISHEK SINGH<small>AML · DATA · AI · BUSINESS</small></span></a><span>© 2026 · REACT · TYPESCRIPT · FRAMER MOTION</span><a href="#top">BACK TO TOP ↑</a></div>
       </section>
