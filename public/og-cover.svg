@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">Abhishek Singh — AML, FinCrime, Data and AI</title>
+<desc id="desc">Professional portfolio cover in charcoal and neon green, featuring a glowing network globe and focus areas in financial crime, data analytics and AI.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#050708"/><stop offset="1" stop-color="#111b13"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#b8ff42" stop-opacity=".28"/><stop offset="1" stop-color="#b8ff42" stop-opacity="0"/></radialGradient>
+ <linearGradient id="line"><stop stop-color="#c4ef79" stop-opacity="0"/><stop offset=".5" stop-color="#c4ef79"/><stop offset="1" stop-color="#c4ef79" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<circle cx="930" cy="300" r="340" fill="url(#glow)"/>
+<g fill="none" stroke="#c4ef79" opacity=".26"><circle cx="930" cy="300" r="205" stroke-width="2"/><ellipse cx="930" cy="300" rx="205" ry="78"/><ellipse cx="930" cy="300" rx="100" ry="205"/><path d="M725 300h410M930 95v410M785 155l290 290M1075 155 785 445"/></g>
+<g fill="#c4ef79"><circle cx="930" cy="95" r="5"/><circle cx="1135" cy="300" r="5"/><circle cx="930" cy="505" r="5"/><circle cx="725" cy="300" r="5"/><circle cx="1075" cy="155" r="4"/><circle cx="785" cy="445" r="4"/></g>
+<path d="M0 535H1200" stroke="url(#line)" stroke-width="2"/>
+<text x="76" y="105" fill="#c4ef79" font-family="Arial,sans-serif" font-size="20" letter-spacing="9">PORTFOLIO</text>
+<text x="72" y="235" fill="#f4f5f1" font-family="Arial,sans-serif" font-size="78" font-weight="700">Abhishek <tspan fill="#c4ef79">Singh</tspan></text>
+<text x="78" y="300" fill="#f4f5f1" font-family="Arial,sans-serif" font-size="32">AML, FinCrime, Data &amp; AI Professional</text>
+<rect x="78" y="335" width="475" height="3" fill="#c4ef79"/>
+<text x="78" y="390" fill="#d1d6cf" font-family="Arial,sans-serif" font-size="22">Financial Crime • Risk Investigations</text>
+<text x="78" y="427" fill="#d1d6cf" font-family="Arial,sans-serif" font-size="22">Data Analytics • Applied AI • Process Improvement</text>
+<g fill="#c4ef79" font-family="Arial,sans-serif" font-size="18" letter-spacing="2"><text x="78" y="575">AML  /  KYC  /  EDD  /  FRAUD  /  DATA  /  AI</text></g>
+<text x="930" y="555" text-anchor="middle" fill="#e9f7d8" font-family="Arial,sans-serif" font-size="17" letter-spacing="3">COMPLIANCE • INNOVATION • IMPACT</text>
+</svg>
