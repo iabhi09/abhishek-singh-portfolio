@@ -145,3 +145,32 @@
  .fl-header nav button span{font-size:9px}
  .fl-back{font-size:10px}
 }
+
+
+/* Contrast pass: keep supporting text readable on dark surfaces. */
+.finlab-shell{color:#f2f5f0}
+.finlab-shell p,.finlab-shell label,.finlab-shell li{color:#d0d8d1}
+.fl-topline,.fl-meta,.fl-disclaimer{color:#aab5ad}
+.fl-brand b,.fl-muted,.fl-heading p,.fl-tab-content>p,.fl-decision>div>p,.fl-review>p,
+.fl-cards button>span,.fl-check-list small,.fl-options small,.fl-finding small,
+.fl-qc-bottom p,.fl-report-meta,.fl-selection,.fl-reset,.fl-note-grid small,
+.fl-evidence th,.fl-evidence td small,.fl-customer dt,.fl-heading aside small,
+.fl-footer span{color:#b0bbb3}
+.fl-back,.fl-header nav button,.fl-tabs button,.fl-footer a{color:#d0d8d1}
+.fl-header nav button.active,.fl-tabs button.active{color:#d8f5a7}
+.fl-cards button>small,.fl-select-label,.fl-feedback-label{color:#c1cbc3}
+.fl-cards button>b,.fl-heading h2,.fl-selector h2,.fl-tab-content h3,
+.fl-decision h3,.fl-review h3,.fl-customer h3,.fl-report h3,
+.fl-note-grid b,.fl-check-list b,.fl-options b,.fl-finding b{color:#f0f4ef}
+.fl-evidence th{color:#c0cbc2}
+.fl-evidence td{color:#e2e9e2}
+.fl-selection{color:#c0cbc5}
+.fl-principles b{color:#dce5dc}
+.fl-footer a:hover,.fl-back:hover{color:#c4ef79}
+.fl-select-label select,.fl-feedback-label textarea{color:#f2f5f0;background:#111819}
+.fl-select-label select option{color:#f2f5f0;background:#111819}
+.fl-feedback-label textarea::placeholder{color:#aab5ad;opacity:1}
+.fl-cards button:focus-visible,.fl-header a:focus-visible,.fl-header button:focus-visible,
+.fl-tabs button:focus-visible,.fl-check-list label:focus-within,.fl-options button:focus-visible,
+.fl-primary:focus-visible,.fl-reset:focus-visible{outline:2px solid #c4ef79;outline-offset:3px}
+.fl-primary,.fl-primary:disabled{color:#10150c}
