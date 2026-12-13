@@ -142,47 +142,12 @@ function WelcomeIntro() {
 }
 
 
-function InnovationLab() {
-  const [activeSignal, setActiveSignal] = useState(0)
-  const signals = [
-    { label:'Activity shift', cue:'A business account that usually shows steady, predictable activity begins showing a sharp and sustained change.', why:'A change in activity can be meaningful when it is inconsistent with the customer’s known business profile. A change alone is not proof of wrongdoing.', checks:['Compare the pattern with the account’s historical activity.','Revisit the stated business model and expected account use.','Look for a plausible, documented explanation before drawing conclusions.'] },
-    { label:'New counterparties', cue:'The account begins interacting with several counterparties that were not part of its earlier pattern.', why:'New relationships may change the risk context. The important question is whether the counterparties and payment purpose make sense for the stated business.', checks:['Understand the purpose and commercial context of the relationships.','Review available counterparty and transaction information.','Record what is known, what is missing and what needs clarification.'] },
-    { label:'Profile mismatch', cue:'The observed activity appears difficult to reconcile with the business description or expected account purpose.', why:'A mismatch is a prompt to verify context, not a conclusion. Reliable analysis separates verified facts from assumptions and unresolved questions.', checks:['Re-check the customer profile and supporting information.','Identify the specific facts that do not align.','Escalate or seek clarification only through the appropriate review process.'] }
-  ]
-  const selected = signals[activeSignal]
-  return <div className="lab-layout">
-    <div className="lab-case">
-      <div className="lab-case-meta"><span>SIMULATION 001</span><span>FICTIONAL TRAINING SCENARIO</span></div>
-      <h3>When the activity no longer matches the story.</h3>
-      <p className="lab-case-intro">Imagine reviewing a fictional business account. Something has changed. Explore each signal to see how an investigator can move from an observation to a structured next check.</p>
-      <div className="lab-signal-tabs" role="group" aria-label="Choose a fictional risk signal">
-        {signals.map((signal,index)=><button key={signal.label} type="button" className={activeSignal===index?'active':''} onClick={()=>setActiveSignal(index)} aria-pressed={activeSignal===index}>{String(index+1).padStart(2,'0')} <span>{signal.label}</span></button>)}
-      </div>
-      <div className="lab-signal-detail" aria-live="polite">
-        <span className="lab-detail-label">OBSERVATION</span><p className="lab-cue">{selected.cue}</p>
-        <span className="lab-detail-label">WHY IT MATTERS</span><p>{selected.why}</p>
-        <span className="lab-detail-label">PRACTICAL NEXT CHECKS</span><ul>{selected.checks.map(check=><li key={check}>{check}</li>)}</ul>
-      </div>
-    </div>
-    <aside className="lab-automation">
-      <span className="lab-detail-label">THE INNOVATION QUESTION</span>
-      <h3>Where can AI help — and where must people stay in control?</h3>
-      <div className="lab-flow">
-        <div><span>01</span><p><strong>Organise</strong><small>Bring relevant information into one review view.</small></p></div>
-        <div><span>02</span><p><strong>Surface</strong><small>Highlight changes, missing context and useful sources.</small></p></div>
-        <div><span>03</span><p><strong>Verify</strong><small>Keep evidence and source context visible to the analyst.</small></p></div>
-        <div><span>04</span><p><strong>Decide</strong><small>Leave judgement, conclusions and escalation with the human reviewer.</small></p></div>
-      </div>
-      <p className="lab-automation-note">Automation can support attention and consistency. It should not invent evidence or make unsupported compliance decisions.</p>
-    </aside>
-  </div>
-}
 
 export default function App() {
   const [open,setOpen] = useState(false)
   const {scrollYProgress} = useScroll()
   const scaleX = useSpring(scrollYProgress,{stiffness:100,damping:30,restDelta:.001})
-  const nav = [['Perspective','#pillars'],['Why me','#why'],['Work','#work'],['Innovation Lab','#lab'],['Experience','#experience'],['About','#about'],['Contact','#contact']]
+  const nav = [['Perspective','#pillars'],['Why me','#why'],['Work','#work'],['Explore the Lab','./lab/'],['Experience','#experience'],['About','#about'],['Contact','#contact']]
   return <>
     <WelcomeIntro />
     <motion.div className="scroll-progress" style={{scaleX}} />
@@ -250,12 +215,6 @@ export default function App() {
           <p className="skills-marquee-note">A continuous snapshot of the capabilities I bring to investigations, analysis, innovation and collaboration.</p>
         </div>
       </div></section>
-      <section id="lab" className="section lab-section page-wrap">
-        <Heading n="06" label="INTERACTIVE THINKING">A case to explore.<br/><span className="muted">A process to rethink.</span></Heading>
-        <p className="lab-intro">A small, fictional financial crime scenario showing how I approach observations, evidence, investigation checks and responsible automation. Explore the signals and see how the thinking changes.</p>
-        <InnovationLab />
-        <p className="lab-disclaimer">Educational demonstration only. All details are fictional and synthetic; this is not a real case, a compliance decision or a substitute for an organisation’s policies and procedures.</p>
-      </section>
       <section id="contact" className="section contact-section page-wrap">
         <Heading n="07" label="GET IN TOUCH">Let's make risk<br/><span className="muted">work smarter.</span></Heading>
         <div className="contact-grid"><div><p className="contact-copy">Open to conversations across AML / KYC, financial crime, data analytics and visualisation, process improvement, applied AI and business-focused problem solving.</p><a className="contact-email" href="mailto:s.abhishek0901@gmail.com">s.abhishek0901@gmail.com <ArrowUpRight size={19}/></a><span className="email-note">For professional conversations, collaborations and opportunities.</span></div><div className="contact-links"><a href="https://www.linkedin.com/in/abhishek-singh-50366b258/" target="_blank" rel="noreferrer"><span><Linkedin size={17}/> LinkedIn</span><ArrowUpRight size={16}/></a><a href="https://github.com/iabhi09" target="_blank" rel="noreferrer"><span><Github size={17}/> GitHub</span><ArrowUpRight size={16}/></a><a href="mailto:s.abhishek0901@gmail.com"><span><Mail size={17}/> Email</span><ArrowUpRight size={16}/></a></div></div>
