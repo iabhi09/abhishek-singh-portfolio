@@ -405,3 +405,20 @@
 .lz-reset-confirm span{grid-column:1/-1}
 .lz-reset-confirm button:first-of-type{border-color:#9b6955;color:#f0c0ad}
 @media(max-width:560px){.lz-reset-confirm{grid-template-columns:1fr 1fr}.lz-reset-confirm span{grid-column:1/-1}}
+
+
+/* Full-bleed Lab canvas: remove inherited page gutters and browser-edge framing. */
+html:has(.finlab-shell),body:has(.finlab-shell){margin:0!important;padding:0!important;min-height:100%;background:#090a0c!important;border:0!important}
+body:has(.finlab-shell){overflow-x:hidden}
+body:has(.finlab-shell) #root{width:100%;min-height:100vh;margin:0!important;padding:0!important;border:0!important;background:#090a0c}
+.finlab-shell{display:flow-root;width:100%;min-height:100vh;min-height:100svh;margin:0!important;padding:0;border:0!important;outline:0;box-shadow:none;overflow-x:clip;background-color:#090a0c}
+
+/* Give all four learning zones one coherent visual identity. */
+.lz-zone-tile,.lz-zone-tile.lz-featured{border-color:#303638;background:linear-gradient(145deg,#121719,#0d1012)}
+.lz-zone-tile:hover{border-color:#91b95c;background:linear-gradient(145deg,#172016,#101415)}
+.lz-zone-actions{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:132px}
+.lz-zone-reset{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border:1px solid #43513c;background:#101512;color:#d7e3d2;font:8px 'DM Mono',monospace;cursor:pointer;white-space:nowrap;transition:border-color .2s,color .2s}
+.lz-zone-reset:hover{border-color:#c4ef79;color:#c4ef79}
+.lz-zone-reset-confirm{margin:0 0 16px}
+.lz-reset-all{margin-top:12px}
+@media(max-width:760px){.lz-zone-actions{width:100%;min-width:0;flex-direction:row;align-items:center;flex-wrap:wrap}.lz-zone-actions .lz-zone-progress{text-align:left}.lz-zone-reset{flex:1}}
