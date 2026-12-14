@@ -27,9 +27,9 @@ function readProgress(): Progress {
  } catch { return emptyProgress }
 }
 
-export function LearningZones({ onOpen }: { onOpen: (mode: 'investigation' | 'quality') => void }) {
+export function LearningZones({ onOpen, initialZone = null }: { onOpen: (mode: 'investigation' | 'quality') => void; initialZone?: Zone | null }) {
  const [progress,setProgress] = useState<Progress>(readProgress)
- const [activeZone,setActiveZone] = useState<Zone | null>(null)
+ const [activeZone,setActiveZone] = useState<Zone | null>(initialZone)
  const [activeCase,setActiveCase] = useState<string | null>(null)
  const completedCount = progress.completed.length
  const total = cases.length
