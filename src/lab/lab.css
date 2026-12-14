@@ -392,3 +392,16 @@
 .lz-runner-tools>span{color:#aeb9b0;font:7px 'DM Mono',monospace;letter-spacing:.08em}
 .lz-runner-tools .lz-secondary{margin:0}
 @media(max-width:560px){.lz-runner-tools{align-items:flex-start;flex-direction:column}.lz-reset-confirm{align-items:flex-start}}
+
+
+/* Progress management is intentionally tucked behind a dashboard control. */
+.lz-manage-menu{display:grid;gap:5px;margin-top:10px;padding:10px;border:1px solid #354137;background:#0b100d}
+.lz-manage-menu>span{margin-bottom:3px;color:#aeb9b0;font:7px 'DM Mono',monospace;letter-spacing:.12em}
+.lz-manage-menu button{padding:7px 8px;border:1px solid #29352c;background:#111713;color:#d6e0d6;text-align:left;font-size:8px;cursor:pointer}
+.lz-manage-menu button:hover{border-color:#91b95c;color:#c4ef79}
+.lz-manage-menu .lz-reset-all-option{margin-top:4px;border-color:#684b42;color:#e6b9a9}
+.lz-manage-menu .lz-reset-all-option:hover{border-color:#d58b70;color:#f0c0ad}
+.lz-reset-confirm{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:7px}
+.lz-reset-confirm span{grid-column:1/-1}
+.lz-reset-confirm button:first-of-type{border-color:#9b6955;color:#f0c0ad}
+@media(max-width:560px){.lz-reset-confirm{grid-template-columns:1fr 1fr}.lz-reset-confirm span{grid-column:1/-1}}
