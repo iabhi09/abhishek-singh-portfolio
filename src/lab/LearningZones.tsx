@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { LabProgress, readLabProgress, writeLabProgress, resetLabZone, resetAllLabProgress, LAB_PROGRESS_EVENT } from './progress'
 import { ArrowLeft, ArrowRight, Award, BookOpen, CheckCircle2, Circle, LockKeyhole, RotateCcw, ScanSearch, ShieldCheck, Target, TrendingUp } from 'lucide-react'
 
 type Zone = 'typology' | 'screening'
@@ -15,32 +16,22 @@ const cases: CaseStudy[] = [
  { id:'scr-03',zone:'screening',difficulty:'Advanced',title:'The article and the ownership link',brief:'An adverse-media result alleges procurement misconduct by a person with a similar name. A corporate registry shows a director with a matching name, but ownership and identity links are incomplete.',context:['Article is from a recognisable publication but is several years old','Name similarity is high; date of birth is unavailable','Registry lists a director with the same name','No verified link connects the director, the customer and the article subject'],question:'What is the strongest screening disposition?',options:[{id:'a',label:'Keep as an unresolved lead; verify identity and relevance before escalation or closure',rationale:'Source credibility does not solve identity. Establish whether the article subject, registry director and customer are the same person, then assess relevance and recency.',correct:true},{id:'b',label:'Record confirmed adverse media because two sources share the name',rationale:'Two name matches do not independently establish that the people are the same individual or that the customer is implicated.',correct:false},{id:'c',label:'Clear because the article is old',rationale:'Age affects relevance but does not alone resolve identity or materiality. Apply policy and document the assessment.',correct:false}],lesson:'Adverse-media review considers source reliability, identity, allegation type, status, recency and relevance. A media lead is not proof of misconduct. Distinguish allegation, investigation, charge, conviction and outcome.',principle:'Verify who the source is about, what is alleged, and why it matters to the customer’s risk.'}
 ]
 
-const STORAGE_KEY = 'as-fincrime-lab-progress-v1'
-type Progress = { completed: string[]; bestScores: Record<string, number> }
-const emptyProgress: Progress = { completed: [], bestScores: {} }
-function readProgress(): Progress {
- try {
-  const raw = localStorage.getItem(STORAGE_KEY)
-  if (!raw) return emptyProgress
-  const parsed = JSON.parse(raw) as Partial<Progress>
-  return { completed: Array.isArray(parsed.completed) ? parsed.completed : [], bestScores: parsed.bestScores && typeof parsed.bestScores === 'object' ? parsed.bestScores : {} }
- } catch { return emptyProgress }
-}
 
 export function LearningZones({ onOpen, initialZone = null }: { onOpen: (mode: 'investigation' | 'quality') => void; initialZone?: Zone | null }) {
- const [progress,setProgress] = useState<Progress>(readProgress)
+ const [progress,setProgress] = useState<LabProgress>(readLabProgress)
  const [activeZone,setActiveZone] = useState<Zone | null>(initialZone)
  const [activeCase,setActiveCase] = useState<string | null>(null)
- const [confirmReset,setConfirmReset] = useState(false)
- const completedCount = progress.completed.length
- const total = cases.length
+ const [manageOpen,setManageOpen] = useState(false)
+ const [resetTarget,setResetTarget] = useState<string | null>(null)
+ const completedCount = ['investigation-001','quality-001',...cases.map(c=>c.id)].filter(id=>progress.completed.includes(id)).length
+ const total = 8
  const percentage = Math.round(completedCount / total * 100)
- useEffect(()=>{ try { localStorage.setItem(STORAGE_KEY,JSON.stringify(progress)) } catch { /* Progress remains available for this session. */ } },[progress])
+ useEffect(()=>{ const sync=()=>setProgress(readLabProgress()); window.addEventListener(LAB_PROGRESS_EVENT,sync); window.addEventListener('storage',sync); return ()=>{window.removeEventListener(LAB_PROGRESS_EVENT,sync);window.removeEventListener('storage',sync)} },[])
+ const confirmReset = () => { if(resetTarget==='all') resetAllLabProgress(); else if(resetTarget) resetLabZone(resetTarget as 'investigation'|'quality'|'typology'|'screening'); setProgress(readLabProgress()); setResetTarget(null); setManageOpen(false); setActiveCase(null); setActiveZone(null) }
  const zoneCases = activeZone ? cases.filter(c=>c.zone===activeZone) : []
  const selectedCase = useMemo(()=>cases.find(c=>c.id===activeCase),[activeCase])
- const completeCase = (id:string,score:number) => setProgress(p=>({completed:p.completed.includes(id)?p.completed:[...p.completed,id],bestScores:{...p.bestScores,[id]:Math.max(p.bestScores[id]||0,score)}}))
+ const completeCase = (id:string,score:number) => { const next={completed:progress.completed.includes(id)?progress.completed:[...progress.completed,id],bestScores:{...progress.bestScores,[id]:Math.max(progress.bestScores[id]||0,score)}}; writeLabProgress(next); setProgress(next) }
  const startZone = (zone:Zone) => { setActiveZone(zone); setActiveCase(null) }
- const resetAllProgress = () => { setProgress(emptyProgress); setConfirmReset(false); setActiveCase(null); setActiveZone(null) }
  const back = () => { setActiveCase(null); setActiveZone(null) }
  return <section className="lz-wrap">
   {activeCase && selectedCase ? <CaseRunner item={selectedCase} completed={progress.completed.includes(selectedCase.id)} onComplete={completeCase} onBack={()=>setActiveCase(null)}/> : activeZone ? <div className="lz-zone-view">
@@ -48,7 +39,7 @@ export function LearningZones({ onOpen, initialZone = null }: { onOpen: (mode: '
    <div className="lz-zone-head"><div><span className="lz-kicker">LEARNING ZONE / {activeZone==='typology'?'03':'04'}</span><h2>{activeZone==='typology'?'Typology Detective':'Screening Challenge'}</h2><p>{activeZone==='typology'?'Read the signals, connect the activity and identify the most relevant financial crime typology.':'Resolve screening alerts through identity matching, source assessment and defensible disposition.'}</p></div><div className="lz-zone-progress"><b>{zoneCases.filter(c=>progress.completed.includes(c.id)).length}/{zoneCases.length}</b><span>CASES COMPLETE</span></div></div>
    <div className="lz-case-list">{zoneCases.map((c,i)=>{const done=progress.completed.includes(c.id);return <button className="lz-case-card" key={c.id} onClick={()=>setActiveCase(c.id)}><span className="lz-case-index">0{i+1}</span><span className="lz-case-main"><small>{c.difficulty.toUpperCase()} · {done?'COMPLETED':'CASE STUDY'}</small><b>{c.title}</b><span>{c.brief}</span></span><span className="lz-case-status">{done?<CheckCircle2 size={18}/>:<Circle size={18}/>}<ArrowRight size={15}/></span></button>})}</div>
   </div> : <div className="lz-dashboard">
-   <div className="lz-dashboard-head"><div><span className="lz-kicker">THE FINCRIME LEARNING FLOOR</span><h2>Choose your learning zone.</h2><p>Four practical zones. Realistic decisions. Clear feedback. Progress at your own pace.</p></div><div className="lz-progress-card"><div className="lz-progress-top"><span>YOUR CHALLENGE PROGRESS</span><b>{completedCount}/{total}</b></div><div className="lz-progress-track"><i style={{width:percentage+'%'}}/></div><strong>{percentage}% <small>of six Typology & Screening cases</small></strong><span className="lz-progress-note"><Award size={13}/> Best scores are saved on this device.</span>{confirmReset ? <div className="lz-reset-confirm"><span>Reset all completed cases and scores?</span><button onClick={resetAllProgress}>Yes, reset</button><button onClick={()=>setConfirmReset(false)}>Cancel</button></div> : <button className="lz-reset-progress" onClick={()=>setConfirmReset(true)}><RotateCcw size={12}/> Reset all progress</button>}</div></div>
+   <div className="lz-dashboard-head"><div><span className="lz-kicker">THE FINCRIME LEARNING FLOOR</span><h2>Choose your learning zone.</h2><p>Four practical zones. Realistic decisions. Clear feedback. Progress at your own pace.</p></div><div className="lz-progress-card"><div className="lz-progress-top"><span>YOUR LAB PROGRESS</span><b>{completedCount}/{total}</b></div><div className="lz-progress-track"><i style={{width:percentage+'%'}}/></div><strong>{percentage}% <small>of 8 learning experiences completed</small></strong><span className="lz-progress-note"><Award size={13}/> Best scores stay saved on this device.</span><button className="lz-reset-progress" onClick={()=>setManageOpen(v=>!v)}><Target size={12}/> Manage progress</button>{manageOpen&&<div className="lz-manage-menu"><span>RESET A ZONE</span>{(['investigation','quality','typology','screening'] as const).map((z)=><button key={z} onClick={()=>setResetTarget(z)}>Reset {z==='quality'?'Quality Arena':z==='typology'?'Typology Detective':z==='screening'?'Screening Challenge':'Investigation Simulator'}</button>)}<button className="lz-reset-all-option" onClick={()=>setResetTarget('all')}>Reset all Lab progress</button></div>}{resetTarget&&<div className="lz-reset-confirm"><span>{resetTarget==='all'?'Reset all four zones and erase all completion records and best scores?':`Reset ${resetTarget} progress and its saved best scores?`}</span><button onClick={confirmReset}>Confirm reset</button><button onClick={()=>setResetTarget(null)}>Cancel</button></div>}</div></div>
    <div className="lz-zone-grid">
     <button className="lz-zone-tile" onClick={()=>onOpen('investigation')}><span className="lz-tile-top"><span>ZONE 01 · INVESTIGATION</span><ScanSearch/></span><b>Investigation Simulator</b><p>Assess customer activity, examine evidence and choose a proportionate next step.</p><span className="lz-tile-foot"><span>CASE REVIEW · DECISION MAKING</span><ArrowRight size={15}/></span></button>
     <button className="lz-zone-tile" onClick={()=>onOpen('quality')}><span className="lz-tile-top"><span>ZONE 02 · QUALITY ASSURANCE</span><ShieldCheck/></span><b>Quality Control Arena</b><p>Identify weaknesses in an EDD report, assess severity and write reviewer feedback.</p><span className="lz-tile-foot"><span>EDD REVIEW · QUALITY JUDGEMENT</span><ArrowRight size={15}/></span></button>
