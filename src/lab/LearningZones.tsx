@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { LabProgress, readLabProgress, writeLabProgress, resetLabZone, resetAllLabProgress, LAB_PROGRESS_EVENT } from './progress'
+import { readLabProgress, writeLabProgress, resetLabZone, resetAllLabProgress, LAB_PROGRESS_EVENT } from './progress'
+import type { LabProgress } from './progress'
 import { ArrowLeft, ArrowRight, Award, BookOpen, CheckCircle2, Circle, LockKeyhole, RotateCcw, ScanSearch, ShieldCheck, Target, TrendingUp } from 'lucide-react'
 
 type Zone = 'typology' | 'screening'
