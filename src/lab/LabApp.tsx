@@ -24,12 +24,10 @@ const qcFindings = [
   {id:'transactions',title:'Material transaction change omitted',severity:'Major',why:'The sharp activity increase and new counterparties are not addressed.'},
   {id:'conclusion',title:'Conclusion goes beyond the evidence',severity:'Critical',why:'The report alleges criminal activity although the file contains indicators and unresolved questions, not proof.'},
 ]
-function TopNav({mode,setMode}:{mode:Mode;setMode:(m:Mode)=>void}) {
- const items:[Mode,string][]=[['learning','Overview'],['investigation','Investigation'],['quality','Quality'],['typology','Typology'],['screening','Screening']]
+function TopNav() {
  return <header className="fl-header">
   <a className="fl-brand" href="../" aria-label="Return to Abhishek Singh portfolio"><span className="fl-mark">AS</span><span>ABHISHEK SINGH <b>AML · DATA · AI · BUSINESS</b></span></a>
   <div className="fl-nav-right"><span className="fl-nav-context">YOU ARE EXPLORING <b>THE FINCRIME LAB</b></span><a className="fl-back" href="../"><ArrowLeft size={14}/> Portfolio</a></div>
-  <nav className="fl-zone-nav" aria-label="Lab learning zones">{items.map(([value,label])=><button key={value} className={mode===value?'active':''} onClick={()=>setMode(value)}>{label}</button>)}</nav>
  </header>
 }
 function Investigation() {
@@ -108,7 +106,7 @@ function QualityArena() {
 }
 export default function LabApp() {
  const [mode,setMode]=useState<Mode>('learning')
- return <div className={`finlab-shell finlab-mode-${mode}`}><div className="fl-topline"><span><a href="../">← PERSONAL PORTFOLIO</a><i> / </i><b>EXPERIMENT LAB</b></span><span>FINANCIAL CRIME · PRACTICAL LEARNING</span></div><TopNav mode={mode} setMode={setMode}/><main className="fl-main">
+ return <div className={`finlab-shell finlab-mode-${mode}`}><div className="fl-topline"><span><a href="../">← PERSONAL PORTFOLIO</a><i> / </i><b>EXPERIMENT LAB</b></span><span>FINANCIAL CRIME · PRACTICAL LEARNING</span></div><TopNav/><main className="fl-main">
   <section className="fl-hero"><div className="fl-hero-copy"><div className="fl-portfolio-bridge"><span className="fl-bridge-line"/> A PRACTICAL EXTENSION OF MY PORTFOLIO</div><span className="fl-eyebrow">EXPERIMENT LAB <i>·</i> FINANCIAL CRIME · PRACTICAL LEARNING</span><h1>A place to<br/><em>practice judgement.</em></h1><p>Your portfolio introduces the work. This is where you can experience the thinking behind it — through fictional cases, realistic decisions and useful feedback.</p><div className="fl-meta"><span>LEARN BY DOING</span><span>FICTIONAL CASES</span><span>NO SIGN-UP</span></div></div><div className="fl-hero-art"><div className="fl-orbit one"/><div className="fl-orbit two"/><div className="fl-core"><ShieldCheck size={35}/><span>THINK<br/>CRITICALLY</span></div><i className="tag-a">EVIDENCE</i><i className="tag-b">CONTEXT</i><i className="tag-c">JUDGEMENT</i></div></section>
   {mode==='learning' ? <LearningZones onOpen={setMode}/> : mode==='typology' ? <LearningZones key={mode} initialZone="typology" onOpen={setMode}/> : mode==='screening' ? <LearningZones key={mode} initialZone="screening" onOpen={setMode}/> : null}
   {mode==='investigation'?<><button className="fl-hub-return" onClick={()=>setMode('learning')}><ArrowLeft size={14}/> Back to learning zones</button><Investigation/></>:mode==='quality'?<><button className="fl-hub-return" onClick={()=>setMode('learning')}><ArrowLeft size={14}/> Back to learning zones</button><QualityArena/></>:null}
