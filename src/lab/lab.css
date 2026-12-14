@@ -380,3 +380,15 @@
  .finlab-mode-investigation .fl-hero-art,.finlab-mode-quality .fl-hero-art,.finlab-mode-typology .fl-hero-art,.finlab-mode-screening .fl-hero-art{display:none}
 }
 @media(prefers-reduced-motion:reduce){.lz-zone-tile,.lz-case-card,.fl-back,.fl-zone-nav button{transition:none}}
+
+
+/* Game controls: visible reset actions and clear challenge status. */
+.lz-reset-progress{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 9px;border:1px solid #43513c;background:#101512;color:#d7e3d2;font:8px 'DM Mono',monospace;cursor:pointer;transition:border-color .2s,color .2s}
+.lz-reset-progress:hover,.lz-reset-confirm button:hover{border-color:#c4ef79;color:#c4ef79}
+.lz-reset-confirm{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid #ffffff1a;color:#e2e9e2;font-size:9px}
+.lz-reset-confirm span{width:100%;color:#d0d8d1}
+.lz-reset-confirm button{padding:6px 8px;border:1px solid #43513c;background:#101512;color:#d7e3d2;font-size:8px;cursor:pointer}
+.lz-runner-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-5px 0 12px;padding:9px 11px;border:1px solid #303a34;background:#101512}
+.lz-runner-tools>span{color:#aeb9b0;font:7px 'DM Mono',monospace;letter-spacing:.08em}
+.lz-runner-tools .lz-secondary{margin:0}
+@media(max-width:560px){.lz-runner-tools{align-items:flex-start;flex-direction:column}.lz-reset-confirm{align-items:flex-start}}
