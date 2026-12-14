@@ -174,3 +174,87 @@
 .fl-tabs button:focus-visible,.fl-check-list label:focus-within,.fl-options button:focus-visible,
 .fl-primary:focus-visible,.fl-reset:focus-visible{outline:2px solid #c4ef79;outline-offset:3px}
 .fl-primary,.fl-primary:disabled{color:#10150c}
+
+/* FinCrime training environment: learning zones, progression and case coaching. */
+.lz-wrap{padding:34px 0 42px;border-top:1px solid #ffffff14}
+.lz-dashboard-head,.lz-zone-head,.lz-runner-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:22px}
+.lz-kicker,.lz-section-label{color:#c4ef79;font:8px 'DM Mono',monospace;letter-spacing:.14em}
+.lz-dashboard-head h2,.lz-zone-head h2,.lz-runner-head h2{margin:9px 0;font-size:clamp(26px,4vw,38px);letter-spacing:-.06em;color:#f0f4ef}
+.lz-dashboard-head p,.lz-zone-head p,.lz-runner-head p{max-width:640px;margin:0;color:#c0cbc2;font-size:11px;line-height:1.8}
+.lz-progress-card{width:245px;flex:none;padding:15px;border:1px solid #526346;background:#111810}
+.lz-progress-top{display:flex;justify-content:space-between;color:#c4ef79;font:8px 'DM Mono',monospace}
+.lz-progress-top b{font-size:12px}
+.lz-progress-track{height:5px;margin:13px 0;background:#2a3328;overflow:hidden}
+.lz-progress-track i{display:block;height:100%;background:#c4ef79;transition:width .25s}
+.lz-progress-card>strong{color:#f0f4ef;font-size:19px}.lz-progress-card>strong small{color:#aeb9b0;font-size:8px;font-weight:500}
+.lz-progress-note{display:flex;align-items:center;gap:6px;margin-top:10px;color:#aeb9b0;font-size:8px}
+.lz-zone-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lz-zone-tile{min-height:195px;padding:19px;text-align:left;display:flex;flex-direction:column;border:1px solid #2b3432;background:#0e1314;color:#f0f4ef;cursor:pointer;transition:border-color .2s,transform .2s,background .2s}
+.lz-zone-tile:hover{border-color:#91b95c;background:#131b12;transform:translateY(-2px)}
+.lz-zone-tile.lz-featured{border-color:#485b3c;background:linear-gradient(135deg,#141d12,#0e1314)}
+.lz-tile-top{display:flex;justify-content:space-between;align-items:center;color:#b8c5b8;font:8px 'DM Mono',monospace;letter-spacing:.08em}
+.lz-tile-top svg{color:#c4ef79;width:19px;height:19px}
+.lz-zone-tile>b{margin-top:22px;font-size:17px}
+.lz-zone-tile>p{max-width:450px;margin:7px 0 16px;color:#c0cbc2;font-size:10px;line-height:1.8}
+.lz-tile-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;border-top:1px solid #ffffff17;color:#c4ef79;font:8px 'DM Mono',monospace;letter-spacing:.07em}
+.lz-learning-path{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:12px;padding:17px;border:1px solid #2b3432;background:#0e1314}
+.lz-learning-path>div:first-child{display:grid;grid-template-columns:20px 1fr;gap:4px 8px;align-items:center}
+.lz-learning-path>div:first-child svg{grid-row:span 2;color:#c4ef79}
+.lz-learning-path b{font-size:10px;color:#edf1ed}
+.lz-learning-path>div:first-child span{color:#aeb9b0;font-size:8px;line-height:1.6}
+.lz-levels{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:#c4ef79;font:7px 'DM Mono',monospace}
+.lz-levels i{width:18px;height:1px;background:#71894f}
+.lz-footer-note{display:flex;align-items:center;gap:7px;margin-top:13px;color:#aeb9b0;font-size:8px}
+.lz-footer-note svg{color:#c4ef79}
+.lz-back{display:inline-flex;align-items:center;gap:7px;margin:0 0 20px;padding:8px 10px;border:1px solid #303b35;background:#111819;color:#d7e0d6;font-size:9px;cursor:pointer}
+.lz-zone-progress{min-width:120px;padding:12px;border:1px solid #3c4e34;background:#111810;text-align:right}
+.lz-zone-progress b,.lz-zone-progress span{display:block}
+.lz-zone-progress b{color:#c4ef79;font:20px 'DM Mono',monospace}
+.lz-zone-progress span{margin-top:4px;color:#aeb9b0;font:7px 'DM Mono',monospace}
+.lz-case-list{display:grid;gap:8px}
+.lz-case-card{display:grid;grid-template-columns:40px 1fr 60px;gap:12px;align-items:center;padding:16px;border:1px solid #2b3432;background:#0e1314;color:#f0f4ef;text-align:left;cursor:pointer}
+.lz-case-card:hover{border-color:#8eaf60;background:#141b12}
+.lz-case-index{color:#c4ef79;font:15px 'DM Mono',monospace}
+.lz-case-main small,.lz-case-main b,.lz-case-main>span{display:block}
+.lz-case-main small{color:#c4ef79;font:7px 'DM Mono',monospace;letter-spacing:.1em}
+.lz-case-main b{margin:5px 0;font-size:12px}
+.lz-case-main>span{color:#aeb9b0;font-size:9px;line-height:1.7}
+.lz-case-status{display:flex;justify-content:flex-end;align-items:center;gap:10px;color:#aeb9b0}
+.lz-case-card:has(.lz-case-status svg:first-child){ }
+.lz-runner-head{margin:5px 0 20px}
+.lz-case-number{padding:9px;border:1px solid #394735;color:#c4ef79;font:8px 'DM Mono',monospace;white-space:nowrap}
+.lz-runner-grid{display:grid;grid-template-columns:1.5fr .8fr;gap:11px}
+.lz-case-file,.lz-coach-panel{padding:19px;border:1px solid #2b3432;background:#0e1314}
+.lz-context-line{display:grid;grid-template-columns:25px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid #ffffff12}
+.lz-context-line>span{color:#c4ef79;font:8px 'DM Mono',monospace}
+.lz-context-line p{margin:0;color:#d0d8d1;font-size:9px;line-height:1.7}
+.lz-question{margin-top:18px;padding-top:16px;border-top:1px solid #ffffff20}
+.lz-question h3,.lz-coach-panel h3{margin:8px 0 13px;color:#f0f4ef;font-size:15px;line-height:1.5}
+.lz-answer{display:flex;gap:9px;align-items:flex-start;margin:7px 0;padding:11px;border:1px solid #303a34;background:#111819;color:#d0d8d1;cursor:pointer;font-size:9px;line-height:1.6}
+.lz-answer.selected{border-color:#8eaf60;background:#172014}
+.lz-answer input{margin:2px 0 0;accent-color:#c4ef79}
+.lz-submit{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-top:13px;padding:10px 13px;border:1px solid #b6e77a;background:#c4ef79;color:#10150c;font-size:9px;font-weight:800;cursor:pointer}
+.lz-submit:disabled{opacity:.4;cursor:not-allowed}
+.lz-coach-panel{align-self:start;background:linear-gradient(160deg,#151e12,#0e1314)}
+.lz-coach-panel h3{font-size:16px}
+.lz-coach-panel ul{padding-left:17px;color:#c0cbc2;font-size:9px;line-height:2}
+.lz-coach-tip{display:flex;gap:8px;margin-top:17px;padding:11px;border:1px solid #3f5136;background:#111810;color:#c4ef79}
+.lz-coach-tip svg{flex:none}.lz-coach-tip p{margin:0;color:#bdc8b8;font-size:8px;line-height:1.7}
+.lz-feedback{margin-top:11px;padding:17px;border:1px solid #526b3b;background:#121a10}
+.lz-feedback.review{border-color:#80653c;background:#1b1710}
+.lz-feedback-title{display:flex;align-items:center;gap:8px;color:#c4ef79}
+.lz-feedback.review .lz-feedback-title{color:#e5bd79}
+.lz-feedback-title b{font-size:12px}.lz-feedback-title span{margin-left:auto;font:8px 'DM Mono',monospace}
+.lz-feedback>p{color:#d0d8d1;font-size:10px;line-height:1.8}
+.lz-learning-note{padding:13px;border:1px solid #ffffff1c;background:#0d1210}
+.lz-learning-note>span{color:#c4ef79;font:7px 'DM Mono',monospace;letter-spacing:.12em}
+.lz-learning-note p{margin:8px 0;color:#d0d8d1;font-size:9px;line-height:1.8}
+.lz-learning-note strong{display:block;color:#f0f4ef;font-size:9px;line-height:1.7}
+.lz-feedback-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lz-feedback-actions>span,.lz-already-done{display:inline-flex;align-items:center;gap:6px;color:#c4ef79;font-size:8px}
+.lz-secondary{display:inline-flex;align-items:center;gap:6px;padding:9px 10px;border:1px solid #43513c;background:#111810;color:#d6e4cc;font-size:8px;cursor:pointer}
+.lz-already-done{margin-top:12px}
+.fl-hub-return{display:inline-flex;align-items:center;gap:7px;margin:16px 0 0;padding:8px 10px;border:1px solid #303b35;background:#111819;color:#d7e0d6;font-size:9px;cursor:pointer}
+.fl-hub-return:focus-visible,.lz-wrap button:focus-visible{outline:2px solid #c4ef79;outline-offset:3px}
+@media(max-width:760px){.lz-dashboard-head,.lz-zone-head,.lz-runner-head{flex-direction:column}.lz-progress-card{width:100%}.lz-runner-grid{grid-template-columns:1fr}.lz-learning-path{align-items:flex-start;flex-direction:column}.lz-zone-progress{text-align:left}}
+@media(max-width:560px){.lz-zone-grid{grid-template-columns:1fr}.lz-case-card{grid-template-columns:28px 1fr 42px;padding:12px;gap:8px}.lz-case-main b{font-size:11px}.lz-case-main>span{font-size:8px}.lz-case-status{gap:5px}.lz-levels{gap:5px}.lz-levels i{width:10px}}
