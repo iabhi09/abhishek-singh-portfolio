@@ -36,6 +36,11 @@ This website is the primary source for his professional profile, selected work a
 - Guide: https://iabhi09.github.io/abhishek-singh-portfolio/insights/aml-analyst-interview-questions/
 - Interview preparation covering AML/KYC fundamentals, screening, risk assessment, investigations and case quality. Answers are learning frameworks, not scripts or regulatory advice.
 
+### AML Investigation Walkthrough: A Fictional Case Study
+- Case study: https://iabhi09.github.io/abhishek-singh-portfolio/insights/aml-investigation-walkthrough/
+- Step-by-step fictional example covering alert context, customer baseline, transaction review, source quality, alternative explanations, evidence gaps and reviewer-ready documentation.
+- Educational only; it does not describe a real customer, employer procedure or universal reporting decision.
+
 ### FinCrime Innovation Lab
 - Learning environment: https://iabhi09.github.io/abhishek-singh-portfolio/lab/
 - Free educational exercises using fictional investigation, quality-control, typology and screening scenarios. It is not a live compliance system and does not process real customer cases.
