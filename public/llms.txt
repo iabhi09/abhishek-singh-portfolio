@@ -26,6 +26,20 @@ This website is the primary source for his professional profile, selected work a
 - Process improvement and quality intelligence
 - Applied AI, prompt engineering, RAG and policy-grounded information retrieval
 
+## Practical AML learning resources
+
+### What Does an AML Analyst Do? Tasks, Skills and Career Guide
+- Guide: https://iabhi09.github.io/abhishek-singh-portfolio/insights/aml-analyst-role-guide/
+- Explains common AML analyst responsibilities across CDD, EDD, transaction monitoring, screening, investigations and quality documentation.
+
+### AML Analyst Interview Questions: 20 Practical Questions and Answers
+- Guide: https://iabhi09.github.io/abhishek-singh-portfolio/insights/aml-analyst-interview-questions/
+- Interview preparation covering AML/KYC fundamentals, screening, risk assessment, investigations and case quality. Answers are learning frameworks, not scripts or regulatory advice.
+
+### FinCrime Innovation Lab
+- Learning environment: https://iabhi09.github.io/abhishek-singh-portfolio/lab/
+- Free educational exercises using fictional investigation, quality-control, typology and screening scenarios. It is not a live compliance system and does not process real customer cases.
+
 ## Selected projects and articles
 
 ### FinCrime IQ
