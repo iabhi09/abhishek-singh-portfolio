@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AML Investigation Walkthrough: A Fictional Case Study</title>
+<meta name="description" content="Follow a fictional AML investigation from alert trigger to customer context, evidence review, alternative explanations, case rationale and a defensible next step.">
+<meta name="author" content="Abhishek Singh">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://iabhi09.github.io/abhishek-singh-portfolio/insights/aml-investigation-walkthrough/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Abhishek Singh — Professional Portfolio">
+<meta property="og:title" content="AML Investigation Walkthrough: A Fictional Case Study">
+<meta property="og:description" content="A practical, evidence-led walkthrough of a fictional business-account alert, including what to verify, what not to assume and how to document the outcome.">
+<meta property="og:url" content="https://iabhi09.github.io/abhishek-singh-portfolio/insights/aml-investigation-walkthrough/">
+<meta property="og:image" content="https://iabhi09.github.io/abhishek-singh-portfolio/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"AML Investigation Walkthrough: A Fictional Case Study","description":"A practical, evidence-led walkthrough of a fictional business-account alert, including customer context, evidence review, alternative explanations and case documentation.","inLanguage":"en-IN","author":{"@type":"Person","name":"Abhishek Singh","url":"https://iabhi09.github.io/abhishek-singh-portfolio/"},"mainEntityOfPage":"https://iabhi09.github.io/abhishek-singh-portfolio/insights/aml-investigation-walkthrough/","datePublished":"2026-12-20","dateModified":"2026-12-20","about":["AML investigation","Transaction monitoring","Customer due diligence","Evidence assessment","Case documentation"]}
+</script>
+<style>
+:root{color-scheme:dark;--bg:#090a0c;--panel:#111419;--line:#272d35;--text:#f2f4f6;--muted:#a8b0ba;--accent:#b9d7ff;--max:850px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.78 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-underline-offset:4px}.top{max-width:1100px;margin:auto;padding:26px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;align-items:center}.brand{color:var(--text);text-decoration:none;font-weight:750;letter-spacing:.02em}.back{font-size:.9rem}main{max-width:var(--max);margin:0 auto;padding:72px 24px 90px}.eyebrow{color:var(--accent);font:500 .75rem/1.4 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}h1{font-size:clamp(2.25rem,6vw,4rem);line-height:1.1;letter-spacing:-.05em;margin:20px 0}.dek{font-size:1.18rem;color:#c2c9d1;line-height:1.65}.meta{color:var(--muted);font-size:.88rem;margin:24px 0 42px}.callout{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px 20px;margin:24px 0;color:#d7dde4}h2{font-size:1.55rem;line-height:1.3;letter-spacing:-.025em;margin:46px 0 12px}h3{font-size:1.1rem;margin:25px 0 8px}p,li{color:#c3cad2}ul,ol{padding-left:22px}li{padding:4px 0}.case-table{width:100%;border-collapse:collapse;margin:20px 0}.case-table th,.case-table td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--line)}.case-table th{color:var(--text);width:30%}.footer{border-top:1px solid var(--line);padding-top:24px;margin-top:64px;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.disclaimer{font-size:.92rem;color:var(--muted);border-top:1px solid var(--line);padding-top:20px;margin-top:46px}@media(max-width:600px){.top{padding:20px}.top .back{max-width:145px;text-align:right}main{padding:52px 20px 70px}.dek{font-size:1.05rem}h2{font-size:1.4rem}.case-table th,.case-table td{padding:9px 7px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="/abhishek-singh-portfolio/">ABHISHEK SINGH</a><a class="back" href="/abhishek-singh-portfolio/#work">← Back to portfolio</a></header>
+<main><article>
+<p class="eyebrow">AML · INVESTIGATION · CASE WALKTHROUGH</p>
+<h1>AML Investigation Walkthrough: A Fictional Case Study</h1>
+<p class="dek">A step-by-step example of how an analyst can move from an alert to a reasoned case outcome—without confusing unusual activity with proof of financial crime.</p>
+<p class="meta">By <a href="/abhishek-singh-portfolio/">Abhishek Singh</a> · 20 December 2026 · Practical learning case</p>
+<div class="callout"><strong>Important:</strong> This is a completely fictional training scenario. The names, business, transactions and evidence are invented. It does not describe an employer's internal process, a real customer or a jurisdiction-specific reporting threshold. Always follow the applicable law and approved procedures.</div>
+<h2>1. The scenario: what triggered the review?</h2>
+<p>Northstar Office Supplies is a fictional small business with a business payment account. Its stated activity is selling office stationery and basic workplace equipment to local companies. The account profile indicates regular customer receipts and payments to suppliers.</p>
+<p>A monitoring alert is generated after the account receives a cluster of incoming payments from several counterparties that are not familiar from the limited profile information available. A large share of the incoming funds is then transferred to a small number of external beneficiaries over a short period.</p>
+<table class="case-table"><tbody>
+<tr><th>Customer</th><td>Northstar Office Supplies (fictional business)</td></tr>
+<tr><th>Known activity</th><td>Sale of stationery and workplace supplies</td></tr>
+<tr><th>Alert theme</th><td>Change in incoming counterparties and rapid onward movement</td></tr>
+<tr><th>Initial question</th><td>Can the observed activity be reasonably understood in the context of the business profile and available evidence?</td></tr>
+</tbody></table>
+<p>The alert is a starting point, not a conclusion. Multiple counterparties or quick transfers can have legitimate explanations. The analyst's task is to test the activity against reliable information and document both supporting and conflicting evidence.</p>
+<h2>2. Establish the customer baseline</h2>
+<p>Before interpreting transactions, establish what is already known. Review the available customer and business information, including:</p>
+<ul>
+<li>Legal name, registration details and operating address, where available.</li>
+<li>Nature of business, products or services, and apparent customer base.</li>
+<li>Ownership and control information relevant to the review.</li>
+<li>Account purpose, expected payment flows and known business relationships.</li>
+<li>Previous review notes and relevant changes to the customer profile.</li>
+</ul>
+<p>For Northstar, the profile describes a small supplier serving local businesses. That gives the analyst a baseline, but it does not establish the actual source or purpose of every payment. If the profile is old, incomplete or inconsistent, record that limitation rather than treating it as current fact.</p>
+<h2>3. Map the activity before drawing conclusions</h2>
+<p>Build a clear picture of the alert period. Identify the relevant incoming and outgoing transactions, dates, values, counterparties, references and sequence. Then compare the activity with the available baseline.</p>
+<p>Useful questions include:</p>
+<ul>
+<li>Are incoming payments connected to identifiable customers or invoices?</li>
+<li>Do payment references contain meaningful information, or are they generic?</li>
+<li>Are outgoing beneficiaries consistent with suppliers, operating costs or other known business needs?</li>
+<li>Is the timing or pattern materially different from the expected account use?</li>
+<li>Does the activity involve unexplained pass-through movement or an apparent mismatch between the business and payment flows?</li>
+</ul>
+<p>A transaction table or timeline can help reveal patterns, but the pattern must still be interpreted in context. Avoid describing activity as suspicious merely because it is frequent, unfamiliar or rapid.</p>
+<h2>4. Evaluate evidence and source quality</h2>
+<p>For each material point, record the source and exactly what it supports. Separate customer-provided explanations, internal account records, business records and independent public information. Check dates, identity details and relevance. A source mentioning a similarly named business is not automatically evidence about this customer.</p>
+<table class="case-table"><thead><tr><th>Evidence item</th><th>What it may establish</th><th>What it does not establish by itself</th></tr></thead><tbody>
+<tr><td>Business registration record</td><td>That an entity with matching identifiers is registered, and certain recorded details.</td><td>That every transaction is legitimate or that the business is actively trading as described.</td></tr>
+<tr><td>Invoice and order records</td><td>A documented commercial explanation for a particular payment, if details reconcile.</td><td>That goods were delivered or that the invoice is genuine without appropriate corroboration.</td></tr>
+<tr><td>Customer explanation</td><td>The customer's stated purpose or context.</td><td>Independent verification of the explanation.</td></tr>
+<tr><td>Counterparty information</td><td>Potential relationship, business activity or identity context.</td><td>Beneficial ownership or the purpose of funds unless supported by reliable evidence.</td></tr>
+<tr><td>Account transaction history</td><td>Observed movement of funds through the reviewed account.</td><td>The ultimate origin or use of funds outside the available records.</td></tr>
+</tbody></table>
+<p>Use cautious language. “The customer stated that the payments relate to wholesale orders” is different from “The payments were verified as wholesale proceeds.” The second statement requires evidence that actually supports verification.</p>
+<h2>5. Test plausible explanations</h2>
+<p>Suppose the customer explains that several incoming payments relate to a new bulk-order arrangement and that outgoing transfers were used to pay a distributor. This could explain the change in counterparties and onward payments. It remains a hypothesis until the available evidence is assessed.</p>
+<p>Test the explanation by asking whether:</p>
+<ul>
+<li>Order records or invoices align with the dates, values and counterparties in the account activity.</li>
+<li>The named buyers and distributor can be matched to reliable identifying information.</li>
+<li>The products and scale of the stated orders are plausible for the business as described.</li>
+<li>Outgoing payments reconcile with the claimed supplier relationship and supporting records.</li>
+<li>Any remaining differences have a reasonable, documented explanation.</li>
+</ul>
+<p>Also consider alternative explanations and adverse indicators. Could the account be collecting funds on behalf of unrelated parties? Are the payment references inconsistent? Are funds moving onward without a clear commercial reason? Are there material gaps in ownership, counterparties or supporting documents?</p>
+<div class="callout"><strong>Good analytical discipline:</strong> Do not search only for evidence that confirms the alert. Look for information that supports, contradicts or limits each plausible explanation.</div>
+<h2>6. Separate facts, indicators and unknowns</h2>
+<p>A strong investigation makes uncertainty visible. A simple evidence matrix can prevent assumptions from becoming statements of fact.</p>
+<table class="case-table"><thead><tr><th>Category</th><th>Illustrative case note</th></tr></thead><tbody>
+<tr><td>Observed fact</td><td>The account received payments from several counterparties and sent funds to external beneficiaries during the review period.</td></tr>
+<tr><td>Customer explanation</td><td>The customer says the receipts relate to bulk orders and the transfers relate to a distributor.</td></tr>
+<tr><td>Potential indicator</td><td>The payment pattern differs from the limited expected-activity information currently available.</td></tr>
+<tr><td>Evidence gap</td><td>The available records do not yet reconcile all incoming payments to orders or all outgoing transfers to supplier documentation.</td></tr>
+<tr><td>Unknown</td><td>The ultimate purpose of any funds movement not explained by the evidence reviewed.</td></tr>
+</tbody></table>
+<p>This distinction matters. An indicator can justify further review without proving misconduct. An unknown should remain an unknown until evidence resolves it or the case is appropriately escalated.</p>
+<h2>7. Decide the next step within the applicable procedure</h2>
+<p>The appropriate outcome depends on the complete evidence, risk framework, jurisdiction and the analyst's authority. A training walkthrough should not prescribe a universal close, retain, restrict or report decision.</p>
+<p>In this fictional example, if material payments remain unreconciled and the explanation cannot be sufficiently supported, the analyst should document the unresolved points and route the case through the organisation's required review or escalation process. If the evidence adequately supports the activity, the rationale should explain how the key questions were resolved and why the remaining risk is acceptable under the applicable procedure.</p>
+<p>Do not imply that an analyst can independently make decisions reserved for an authorised reviewer or reporting function. Follow escalation rules, confidentiality requirements and any restrictions on customer contact or disclosure.</p>
+<h2>8. Write a reviewer-ready case narrative</h2>
+<p>A useful narrative lets another reviewer understand the alert, the investigation and the reasoning without reconstructing the entire case from scattered notes. A practical structure is:</p>
+<ol>
+<li><strong>Trigger:</strong> State why the case was generated and the activity reviewed.</li>
+<li><strong>Customer context:</strong> Summarise the relevant profile and expected activity.</li>
+<li><strong>Checks performed:</strong> Identify the records and sources reviewed, including their relevant dates.</li>
+<li><strong>Findings:</strong> Describe material facts and how they relate to the alert.</li>
+<li><strong>Assessment:</strong> Explain supporting evidence, conflicting information, alternative explanations and gaps.</li>
+<li><strong>Outcome and rationale:</strong> State the proposed or authorised next step, the policy basis where appropriate, and any escalation.</li>
+</ol>
+<p><strong>Illustrative wording:</strong> “The alert relates to a change in incoming counterparties followed by transfers to external beneficiaries. The customer stated that the activity relates to bulk orders and distributor payments. The review compared the available transaction records with the customer profile and supporting business information. Some activity was consistent with the stated explanation; however, the records available for this review did not reconcile all material payments. The unresolved items and supporting references have been documented for the next review step under the applicable procedure.”</p>
+<p>This is deliberately neutral. It does not claim that wrongdoing occurred, and it does not claim that the explanation was fully verified.</p>
+<h2>9. Final quality check before submitting</h2>
+<ul>
+<li>Does the narrative answer the alert question?</li>
+<li>Are names, dates, amounts and references accurate and consistent?</li>
+<li>Can each material statement be traced to a source?</li>
+<li>Are facts clearly separated from allegations, indicators and assumptions?</li>
+<li>Have reasonable alternative explanations been considered?</li>
+<li>Are evidence gaps and limitations explicitly recorded?</li>
+<li>Does the proposed action follow the applicable procedure and authority level?</li>
+<li>Could another reviewer understand the reasoning without relying on unstated assumptions?</li>
+</ul>
+<h2>Practise the judgement, not just the terminology</h2>
+<p>Use the free <a href="/abhishek-singh-portfolio/lab/">FinCrime Lab</a> to practise fictional investigation, typology, screening and quality-review exercises. For broader foundations, read the <a href="/abhishek-singh-portfolio/insights/aml-analyst-role-guide/">AML analyst role guide</a> and the <a href="/abhishek-singh-portfolio/insights/aml-analyst-interview-questions/">AML analyst interview question guide</a>.</p>
+<h2>Key takeaway</h2>
+<p>A defensible AML investigation is not about forcing a suspicious or non-suspicious label onto an alert. It is about understanding the customer, testing the activity against reliable evidence, considering alternative explanations, identifying what remains unknown and documenting a proportionate next step.</p>
+<p class="disclaimer">This fictional case is for general education only. It is not legal, regulatory or compliance advice, and it does not replace applicable law, internal policy, approved procedures or authorised review.</p>
+<footer class="footer"><span>© 2026 · Abhishek Singh</span><a href="/abhishek-singh-portfolio/">Return to portfolio ↗</a></footer>
+</article></main>
+</body>
+</html>
