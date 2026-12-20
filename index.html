@@ -106,7 +106,13 @@
     </script>
 
     <style>
-      .seo-fallback{max-width:900px;margin:0 auto;padding:48px 24px;color:#e8edf4;font:16px/1.7 system-ui,sans-serif}
+      /* Keep the crawlable HTML fallback out of the visual loading path.
+         React replaces it on mount; the temporary loader matches the portfolio. */
+      .seo-fallback{visibility:hidden;max-width:900px;margin:0 auto;padding:48px 24px;color:#e8edf4;font:16px/1.7 system-ui,sans-serif}
+      body:has(.seo-fallback)::before{content:"AS";position:fixed;inset:0;display:grid;place-items:center;color:#d8ff72;font:800 1.6rem/1 Manrope,system-ui,sans-serif;letter-spacing:-.06em;background:#090a0c;z-index:10;animation:portfolio-loader-in .45s ease both}
+      body:has(.seo-fallback)::after{content:"LOADING PORTFOLIO";position:fixed;top:calc(50% + 42px);left:0;right:0;text-align:center;color:#89919b;font:500 .62rem/1.4 "DM Mono",monospace;letter-spacing:.2em;z-index:11}
+      @keyframes portfolio-loader-in{from{opacity:0}to{opacity:1}}
+      @media(prefers-reduced-motion:reduce){body:has(.seo-fallback)::before{animation:none}}
       .seo-fallback h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:0 0 20px}
       .seo-fallback h2{font-size:1.35rem;margin:32px 0 10px}
       .seo-fallback p,.seo-fallback li{color:#c5ced9}
